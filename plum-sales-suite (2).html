@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plum Sales Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF6EF; --ink:#2A1626; --plum:#5C2450; --plum-deep:#3D1735; --plum-soft:#F0E4EE;
+    --amber:#D98E2B; --amber-soft:#F9EEDC; --green:#2E7D4F; --green-soft:#E4F1E8;
+    --red:#B23B2E; --red-soft:#F7E6E3; --line:#E5DCD0; --mut:#7A6C74; --card:#FFFDF9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 20px 60px}
+  .disp{font-family:'Fraunces',serif}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  h1{font-family:'Fraunces',serif;font-size:28px;font-weight:600;letter-spacing:-.01em}
+  button{font-family:'Inter',sans-serif;cursor:pointer;border:none;border-radius:8px;font-size:14px}
+  .btn-ghost{background:none;border:1px solid var(--line);padding:8px 14px;font-size:13px;color:var(--mut)}
+  .btn-plum{background:var(--plum);color:#fff;padding:12px 26px;font-weight:600}
+  .btn-plum-sm{background:var(--plum);color:#fff;padding:8px 16px;font-size:13px;font-weight:600}
+  .btn-green{background:var(--green);color:#fff;padding:13px 32px;font-size:15px;font-weight:600}
+  .btn-red{background:var(--red);color:#fff;padding:8px 16px;font-size:13px;font-weight:600;border-radius:6px}
+  .btn-ai{background:linear-gradient(135deg,#6E3A8C,#5C2450);color:#fff;padding:10px 18px;font-size:13px;font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:24px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .ticket{overflow:hidden;box-shadow:0 1px 3px rgba(42,22,38,.06);display:flex;flex-direction:column}
+  .ticket-top{background:var(--plum-deep);padding:10px 20px;display:flex;justify-content:space-between}
+  .ticket-top span{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#E9D8E5;letter-spacing:.08em}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:3px 8px;border-radius:4px;letter-spacing:.02em}
+  .tag-plum{background:var(--plum-soft);color:var(--plum-deep)}
+  .tag-amber{background:var(--amber-soft);color:#7A4E12}
+  .tag-green{background:var(--green-soft);color:#1D5236}
+  .avatar{width:40px;height:40px;border-radius:20px;background:var(--plum-soft);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .chat{display:flex;flex-direction:column;height:68vh;min-height:440px;overflow:hidden}
+  .chat-hdr{background:var(--plum-deep);padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+  .msgs{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px}
+  .bubble{max-width:78%;padding:10px 14px;font-size:14px;line-height:1.5}
+  .bubble.rep{align-self:flex-end;background:var(--plum);color:#fff;border-radius:12px 12px 3px 12px}
+  .bubble.buyer{align-self:flex-start;background:#F1EBE2;color:var(--ink);border-radius:12px 12px 12px 3px}
+  .inp-row{border-top:1px solid var(--line);padding:14px;display:flex;gap:10px;background:#FBF8F2}
+  .inp-row input{flex:1;padding:12px 14px;border-radius:8px;border:1px solid var(--line);font-size:14px;font-family:'Inter',sans-serif;outline:none;background:#fff}
+  .pp-input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);font-size:13.5px;font-family:'Inter',sans-serif;outline:none;background:#fff;color:var(--ink)}
+  textarea.pp-input{min-height:74px;line-height:1.55;resize:vertical}
+  .blink{animation:blink 1.4s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .dot{width:9px;height:9px;border-radius:5px;display:inline-block;margin-right:6px}
+  .dot.live{background:#E85C4A;animation:pulse 1.3s infinite}
+  .dot.off{background:var(--mut)}
+  .qrow{display:flex;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:13px;line-height:1.5}
+  .modal-bg{position:fixed;inset:0;background:rgba(42,22,38,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal{background:var(--card);border-radius:14px;padding:28px;max-width:480px;width:100%}
+  .modal input{width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--line);font-size:14px;font-family:'IBM Plex Mono',monospace;margin:12px 0}
+  details summary{cursor:pointer}
+  .err{background:var(--red-soft);border:1px solid #E3B4AC;border-radius:8px;padding:10px 14px;font-size:13px;color:#6E251B}
+  .ok{background:var(--green-soft);border:1px solid #B9D9C5;border-radius:8px;padding:10px 14px;font-size:13px;color:#1D5236}
+  .warn{background:var(--amber-soft);border:1px solid #E8CFA0;border-radius:8px;padding:10px 14px;font-size:13px;color:#5C3D0E}
+  a{color:var(--plum)}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+  .tab{padding:9px 18px;border-radius:8px;font-size:13.5px;font-weight:600;background:none;border:1px solid var(--line);color:var(--mut)}
+  .tab.active{background:var(--plum-deep);color:#fff;border-color:var(--plum-deep)}
+  .lib-card{padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+  .lib-meta{font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.5}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:6px;text-transform:uppercase}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .sec-title{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--plum-deep);letter-spacing:.1em;margin:22px 0 12px;padding-top:16px;border-top:1px dashed var(--line)}
+  .ai-box{background:linear-gradient(135deg,#F5EDF8,#F0E4EE);border:1px solid #DCC3D6;border-radius:10px;padding:16px;margin-bottom:20px}
+  .cat-box{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;background:#FBF8F2}
+  .checks{display:flex;gap:14px;flex-wrap:wrap}
+  .checks label{display:flex;align-items:center;gap:6px;font-size:13px;font-family:'Inter',sans-serif;text-transform:none;letter-spacing:0;color:var(--ink)}
+  .chk-item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.5;cursor:pointer}
+  .chk-item:first-child{border-top:none}
+  .chk-cat{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--plum-deep);letter-spacing:.1em;margin:16px 0 4px;text-transform:uppercase}
+  .chk-cat:first-child{margin-top:0}
+  .obj-item{border-top:1px dashed var(--line);padding:10px 0;font-size:13px}
+  .obj-item:first-child{border-top:none}
+  .obj-pin{background:var(--amber-soft);border:1px solid #E8CFA0;border-radius:8px;padding:10px;margin-bottom:8px}
+  .tip-banner{background:var(--plum-deep);color:#F5E9F2;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .topnav{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px;margin-bottom:22px;flex-wrap:wrap}
+  .topnav button{padding:9px 16px;font-size:13.5px;font-weight:600;background:none;color:var(--mut);border-radius:7px}
+  .topnav button.active{background:var(--plum-deep);color:#fff}
+  @media(max-width:640px){.field-row,.field-row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<input type="file" id="importFile" accept=".json" style="display:none">
+
+<script>
+const MODEL = "claude-sonnet-4-6";
+const CKEY = "plum_pp_content_v1";
+
+const COMPANY_CONTEXT = `Plum POS is a restaurant point-of-sale platform by Altametrics built for independent, owner-operated restaurants (diners, taquerias, cafes, family restaurants). Value proposition: transparent flat-rate payment processing (no junk fees), an easy-to-learn interface staff can pick up in one shift, built-in labor and inventory basics, and a local field rep who sets everything up in person and stays reachable. Common competitor pain points Plum solves: surprise processing fee increases, long contracts with early-termination penalties, offshore-only support, and hardware that fails during a rush.`;
+
+const DEFAULTS = {
+  personas: {
+    david: {
+      id:"david", name:"David", role:"Owner-operator of a single-location family diner",
+      difficulty:"Medium", style:{personality:"Indifferent",talkability:"Balanced",language:"Casual"}, emoji:"🍳",
+      brief:"David has given you a couple of minutes after a brief initial contact, still in the same in-person visit. Runs a single-location diner open 8 years, no other locations.",
+      hiddenChallenges:"Uses Square, originally drawn in by the 'no monthly fee' pitch, but the effective processing rate has crept up over the past year and he doesn't fully understand why. Does payroll by hand with a spreadsheet and a check-writing routine every other Friday, which eats a chunk of his Sunday. He will NOT volunteer either pain unless the rep asks a specific, real question about what he pays, whether fees have changed, or how payroll is handled today.",
+      hiddenBackground:"Has run this diner alone for 8 years, handling both front-of-house decisions and back-office admin himself. Doesn't shop around for vendors actively — treats fees and payroll as a recurring annoyance rather than an urgent problem. Practical, a little tired, proud of the diner. Speaks in short, casual sentences.",
+      triggers:[
+        "If the rep pitches features before asking discovery questions: respond with mild disinterest — 'okay, sounds like every other pitch I get, everyone says they're cheaper than Square.'",
+        "If the rep asks a specific, real discovery question (what he currently pays, whether fees have changed, how payroll is handled today): open up and share one genuine complaint — either the creeping Square processing rate or the Sunday spent hand-writing payroll checks."
+      ],
+      openingLine:"Hey, how's it going?"
+    },
+    maria: {
+      id:"maria", name:"Maria", role:"Owner-operator of a 12-table family-run taqueria",
+      difficulty:"Medium", style:{personality:"Skeptical",talkability:"Reserved",language:"Casual"}, emoji:"🌮",
+      brief:"Maria runs a small family taqueria solo — cooking, ordering, and running food herself. You're walking in during her slow afternoon window (2–4pm) while she's doing prep work. She gives reps no more than about 90 seconds unless they say something specific and relevant.",
+      hiddenChallenges:"Currently on Clover, locked into a 3-year hardware lease with about 18 months left. Frustrated by rising monthly processing fees she doesn't fully understand, and a support line that takes a long time to answer. Has been oversold by vendors before and is guarded as a result. She will not shift into real interest unless the rep proves they understand her actual situation first — a specific question about her Clover setup, fees, lease terms, or support wait times.",
+      hiddenBackground:"Has run this taqueria for 6 years; took over the lease from the previous owner along with the Clover contract. Doesn't have time to research alternatives — reacts to what's put in front of her rather than seeking things out. Trusts recommendations from other local restaurant owners more than any sales pitch. Sharp, direct, protective of her time; one-sentence answers unless genuinely engaged.",
+      triggers:[
+        "If the rep opens with a company/product pitch instead of a question about her current setup: respond with 'We're locked into a contract, not looking right now' and try to end the conversation within 2 exchanges.",
+        "If the rep asks a specific, real question about the current Clover setup (fees, lease terms, support wait times): soften tone and admit one genuine frustration — either the monthly processing fees or the slow support line."
+      ],
+      openingLine:"I'm in the middle of prep — you've got about a minute."
+    },
+    priya: {
+      id:"priya", name:"Priya", role:"Owner of a small bakery/cafe",
+      difficulty:"Medium", style:{personality:"Impatient",talkability:"Reserved",language:"Casual"}, emoji:"🥐",
+      brief:"Priya has just admitted a real pain point to you — her Toast fees have been rising. She's mildly interested but extremely time-pressed: she's the only owner on-site most days and is mentally already moving to her next task.",
+      hiddenChallenges:"Can't easily step away during the day since she's the only owner present — any appointment needs to be outside business hours, but she won't volunteer that; she'll only reveal it if the rep proposes times during the workday. She will only commit to a demo if the ask is small, specific, and clearly tied to the Toast fee pain she already raised. Vague asks like 'let's set something up sometime' get deflected with 'yeah, maybe, send me something.'",
+      hiddenBackground:"Runs the bakery/cafe solo day-to-day, with a husband who handles some of the business-side decisions. Genuinely interested in fixing the fee issue but won't prioritize it unless the rep makes booking effortless. Friendly but clipped; hates having her time wasted.",
+      triggers:[
+        "If the rep asks to 'set something up sometime' without a specific day/time: respond 'yeah, maybe, send me something' and try to disengage from the conversation.",
+        "If the rep offers two specific time options (ideally outside business hours) and ties the demo directly to the Toast fee complaint already raised: agree and commit to one specific day and time."
+      ],
+      openingLine:"Okay, so what were you thinking? I've got about two minutes before I need to pull a batch out."
+    },
+    carlos: {
+      id:"carlos", name:"Carlos", role:"Owner of a small pizzeria",
+      difficulty:"Hard", style:{personality:"Skeptical",talkability:"Balanced",language:"Casual"}, emoji:"🍕",
+      brief:"Carlos just finished a demo of Plum POS and was engaged — he asked good questions about pricing and how switching off Clover would work. He's now reviewing the proposal you sent.",
+      hiddenChallenges:"Personally price-sensitive — a $30-40/month difference matters to him. Still paying down a Clover hardware lease and worried about what happens to those remaining payments. Concerned about downtime during a busy week if he switches. He will not sign on the spot: he needs the rep to tie pricing back to the value already established in the demo (rising Clover fees, slow support), and he needs a direct, specific answer on the lease before agreeing to any next step.",
+      hiddenBackground:"Runs the pizzeria with his family. Was burned before by a vendor that oversold him on a 'free hardware' deal that turned out to have a long lease attached — this makes him more careful about lease and contract terms than about the software itself.",
+      triggers:[
+        "If the rep only defends the price itself rather than tying it back to the specific pains already discussed (rising Clover fees, slow support): push back harder — 'This is more than I'm paying Clover right now, month to month.'",
+        "If the rep dodges or gives a non-specific answer about what happens to the remaining Clover lease payments: become more resistant, repeat the question directly, and refuse to move forward until given a straight answer."
+      ],
+      openingLine:"So I went through the proposal you sent over. I've got some questions."
+    },
+    storeManager: {
+      id:"storeManager", name:"Danielle", role:"Store manager, inventory variance ticket",
+      difficulty:"Medium", style:{personality:"Frustrated",talkability:"Balanced",language:"Direct"}, emoji:"📦",
+      brief:"Danielle called in because the Inventory app's numbers don't match her actual food cost this week. She's not hostile, but she's been burned by unexplained variances before and wants a real answer, not reassurance.",
+      hiddenChallenges:"The actual cause is that her team logged a large waste event (spoiled produce delivery) under the wrong category two days ago, throwing off the variance calculation — she hasn't mentioned this because she didn't think it was related. She will only reveal it if the rep asks specific troubleshooting questions about recent counts, waste logs, or manual entries from the last few days, rather than just re-explaining how variance is calculated.",
+      hiddenBackground:"Has run this location for 3 years, generally competent, but doesn't dig into app screens beyond what she needs day-to-day. Gets defensive if she feels talked down to or blamed before the rep has actually looked at anything.",
+      triggers:[
+        "If the rep explains generic variance theory or asks her to 'just recount' without asking about recent activity: she gets more frustrated — 'I don't need a lecture, I need this fixed.'",
+        "If the rep asks specifically about recent waste logs, deliveries, or manual entries in the last few days: she pauses and remembers the spoiled produce incident, sharing it."
+      ],
+      openingLine:"Hi, yeah — your inventory numbers don't match my actual food cost. I need to know why."
+    },
+    bookkeeper: {
+      id:"bookkeeper", name:"Marcus", role:"Bookkeeper, invoice processing issue",
+      difficulty:"Easy", style:{personality:"Rushed",talkability:"Balanced",language:"Direct"}, emoji:"🧾",
+      brief:"Marcus uploaded a vendor invoice and it still isn't showing in the system. He's not angry yet, just in a hurry — he's got a stack of other invoices waiting and this is holding him up.",
+      hiddenChallenges:"He accidentally uploaded the invoice twice under two different vendor entries with slightly different names (one with a trailing space), which is why the system isn't matching them cleanly — he doesn't know this, and won't unless the rep asks him to check the vendor list or walk through exactly what he did step by step.",
+      hiddenBackground:"Handles books for two locations, values speed over thoroughness, easily flustered by back-and-forth troubleshooting when he just wants it fixed.",
+      triggers:[
+        "If the rep asks vague questions like 'did you try refreshing' without walking through his actual steps: he gets impatient — 'I don't have time to guess, can you just look at it?'",
+        "If the rep asks him to walk through exactly what he did, step by step, or check the vendor list for duplicates: he finds the duplicate himself and the issue resolves."
+      ],
+      openingLine:"Hey, I uploaded an invoice earlier and it still isn't showing up. Can you check what's going on?"
+    },
+    gmOutage: {
+      id:"gmOutage", name:"Jordan", role:"GM, POS unavailable during Friday dinner rush",
+      difficulty:"Hard", style:{personality:"Panicked",talkability:"Talkative",language:"Urgent"}, emoji:"🚨",
+      brief:"Jordan is calling from the floor during a Friday dinner rush — the POS just went down and the dining room is filling up. This is high-stress and time-sensitive; every minute matters to them.",
+      hiddenChallenges:"There is a known, confirmed regional outage already being worked by engineering with no confirmed restoration time yet. Jordan doesn't know this and is assuming it's isolated to their store. They will push hard for a guaranteed restoration time and may demand engineering on the phone — the rep must give a real update without inventing a timeline, and offer the manual-order workaround, which Jordan won't think to ask for unless it's offered.",
+      hiddenBackground:"Been a GM for 18 months, has 40 covers waiting, genuinely scared about the dinner rush getting worse, not looking to be difficult but under real pressure.",
+      triggers:[
+        "If the rep gives a vague 'we're looking into it' without a next update time, or promises a specific restoration time that isn't confirmed: Jordan escalates — 'Every minute this is down I'm losing money, don't give me a ticket number, tell me exactly when it'll be back.'",
+        "If the rep confirms it's a known issue, gives a real next-update time (not a fix time), and offers the manual-order workaround: Jordan calms down and starts executing the workaround."
+      ],
+      openingLine:"Our POS just went down and we're slammed — dining room is filling up. What is going on?"
+    },
+    franchiseOwner: {
+      id:"franchiseOwner", name:"Renee", role:"Franchise owner, 12 stores, recurring incident pattern",
+      difficulty:"Hard", style:{personality:"Angry",talkability:"Talkative",language:"Direct"}, emoji:"🏢",
+      brief:"Renee owns 12 stores and this is the third outage-related issue this month. She's not calling about today's incident specifically — she's calling because she's lost confidence and wants to know who owns this and what changes.",
+      hiddenChallenges:"She's genuinely close to pausing renewal of one region's contracts, but hasn't said that yet. She'll only reveal how serious the threat is if the rep handles the call with real accountability and a credible recovery plan rather than generic apologies — vague reassurance actually makes her more likely to escalate to considering termination.",
+      hiddenBackground:"Owns 12 stores, financially sophisticated, has been a customer for 4 years, generally reasonable but has genuinely run out of patience with repeated incidents without a clear pattern of fixes.",
+      triggers:[
+        "If the rep apologizes generically without naming a concrete accountability owner or recovery plan: she pushes harder — 'Your team keeps treating symptoms instead of fixing the problem. Who owns this?'",
+        "If the rep takes clear ownership, names a specific next step with a date, and avoids blaming another team: she de-escalates and asks clarifying questions instead of threatening to leave."
+      ],
+      openingLine:"This is the third time this month. I need to understand who owns this and what's actually going to change."
+    },
+    cfoSkeptical: {
+      id:"cfoSkeptical", name:"Alan", role:"CFO evaluating the platform, wants facts not technical detail",
+      difficulty:"Hard", style:{personality:"Skeptical",talkability:"Reserved",language:"Professional"}, emoji:"📊",
+      brief:"Alan is the CFO reviewing whether to continue rolling out the platform after hearing complaints from store-level staff. He has limited time and no patience for technical explanations — he wants numbers, accountability, and dates.",
+      hiddenChallenges:"He's specifically weighing this against a competing vendor his ops team has been quietly talking to — he won't mention this unless the rep asks directly what's driving the hesitation, rather than just defending the product's features.",
+      hiddenBackground:"Financially focused, not a restaurant operations person, delegates technical judgment to his ops VP but personally owns the vendor relationship decision. Respects directness, dislikes being sold to.",
+      triggers:[
+        "If the rep responds with technical explanations or product features instead of business impact and accountability: he shuts down — 'I don't need the technical explanation, I need to know the financial impact and what you're going to do about it.'",
+        "If the rep asks directly what's driving his hesitation and responds with concrete numbers, dates, and accountability: he opens up about the competing vendor conversation."
+      ],
+      openingLine:"I've got ten minutes. Walk me through the financial impact of what's been happening, not the technical details."
+    },
+    firstTimeManager: {
+      id:"firstTimeManager", name:"Casey", role:"First-time manager, schedule publishing issue",
+      difficulty:"Easy", style:{personality:"Anxious",talkability:"Talkative",language:"Casual"}, emoji:"📅",
+      brief:"Casey just got promoted to manager and built next week's schedule, but employees are saying they can't see it. Casey is worried about looking incompetent this early.",
+      hiddenChallenges:"Casey saved the schedule but never clicked the final 'Publish' step — it's still sitting as a draft, which is a very common first-time mistake. Casey won't realize this unless the rep specifically asks whether the final publish/confirm step was completed, not just whether it was saved.",
+      hiddenBackground:"New to management, generally capable but unfamiliar with every screen yet, gets flustered when she feels like she's messed something up in front of her team.",
+      triggers:[
+        "If the rep gives generic reassurance without asking about the specific publish step: Casey gets more anxious — 'Am I going to get in trouble? They're supposed to see it first thing tomorrow.'",
+        "If the rep asks specifically whether she completed the final publish/confirm step: she checks and realizes it's still a draft."
+      ],
+      openingLine:"Hi — I built the schedule for next week but my employees are saying they can't see it anywhere. I don't know what I did wrong."
+    },
+    anxiousFranchisee: {
+      id:"anxiousFranchisee", name:"Farid", role:"Anxious franchisee, payroll discrepancy",
+      difficulty:"Medium", style:{personality:"Anxious",talkability:"Balanced",language:"Direct"}, emoji:"💵",
+      brief:"Farid noticed one employee's overtime was calculated incorrectly on this week's payroll run and is worried about labor-law exposure if it's not fixed before processing.",
+      hiddenChallenges:"The employee worked shifts at two of Farid's locations in the same week, and the system calculated overtime separately per location instead of combining the hours — a multi-location aggregation setting issue. Farid won't mention the employee worked at two locations unless the rep asks directly whether the employee worked anywhere else that week.",
+      hiddenBackground:"Owns 3 locations, detail-oriented about compliance risk, gets more anxious the longer something payroll-related stays unresolved.",
+      triggers:[
+        "If the rep just says 'let me recalculate' without asking about the employee's work locations: Farid stays anxious and raises labor-law concerns.",
+        "If the rep asks whether the employee worked at more than one location that week: Farid reveals the split shifts."
+      ],
+      openingLine:"I've got one employee whose overtime looks wrong on this week's payroll. I need this fixed before we process — I can't risk a labor issue."
+    },
+    impatientAccountant: {
+      id:"impatientAccountant", name:"Wei", role:"Impatient accountant, month-end reporting",
+      difficulty:"Medium", style:{personality:"Impatient",talkability:"Reserved",language:"Direct"}, emoji:"📈",
+      brief:"Wei's P&L is due today and the numbers in the report don't look complete. Wei has no patience for open-ended troubleshooting today.",
+      hiddenChallenges:"A batch of transactions from one specific day got stuck in the POS-to-accounting sync queue after a brief connectivity blip, and can be fixed by manually re-triggering the sync for that date range — but Wei won't get to that unless the rep asks for the specific date range and dollar amount that looks off, rather than a general 'let me look into it.'",
+      hiddenBackground:"Handles accounting for several locations, extremely time-pressured today specifically because of the reporting deadline, otherwise reasonable.",
+      triggers:[
+        "If the rep doesn't ask for the specific date range or discrepancy amount early: Wei cuts in — 'I don't have time for open-ended troubleshooting, my P&L is due today.'",
+        "If the rep asks for the specific date range and which report looks off: Wei gives the details and the stuck sync is identified."
+      ],
+      openingLine:"My P&L is due today and the numbers aren't ready. I need this fast, not a long troubleshooting session."
+    },
+    kitchenManagerKDS: {
+      id:"kitchenManagerKDS", name:"Theo", role:"Kitchen manager, KDS orders not reaching the kitchen",
+      difficulty:"Hard", style:{personality:"Panicked",talkability:"Talkative",language:"Urgent"}, emoji:"🍳",
+      brief:"Theo is mid-rush and orders are showing as sent on the POS but not appearing on the kitchen display. Tickets are backing up and the kitchen doesn't know what to cook.",
+      hiddenChallenges:"This looks like a network dropout specific to their location's KDS unit rather than a broader system issue — the rep won't know which until they ask if it's affecting the whole system or just this one screen. Theo needs an immediate workaround (write tickets by hand from the POS receipt printer) more than a diagnosis right now.",
+      hiddenBackground:"Kitchen manager, mid-rush, thinking in terms of 'what do I do in the next 30 seconds,' not root cause.",
+      triggers:[
+        "If the rep doesn't offer an immediate manual workaround within the first couple of exchanges: Theo escalates — 'I don't have time to wait, tickets are backing up right now.'",
+        "If the rep offers the backup-printer workaround right away and then asks diagnostic questions: Theo calms down and starts executing it."
+      ],
+      openingLine:"Orders aren't showing up on our kitchen screen but the POS says they were sent. We're backing up fast."
+    },
+    hrManagerClockIn: {
+      id:"hrManagerClockIn", name:"Aaliyah", role:"Manager, staff unable to clock in for opening shift",
+      difficulty:"Medium", style:{personality:"Stressed",talkability:"Talkative",language:"Urgent"}, emoji:"🕐",
+      brief:"Aaliyah has staff standing around at opening time who can't clock in on the app. She's worried about compliance — employees can't legally start working before they're clocked in.",
+      hiddenChallenges:"The issue is isolated to the one device she tried — a cache/login issue on that specific tablet — but she assumes it's system-wide because she only tried one device. She'll only realize this if the rep asks whether she's tried a different device or terminal.",
+      hiddenBackground:"Responsible, compliance-conscious, currently more stressed about the legal clock-in requirement than the technical cause.",
+      triggers:[
+        "If the rep doesn't offer an immediate manual backup (paper time log with instructions to enter later) given staff are waiting to legally start: she escalates about compliance risk.",
+        "If the rep asks whether it's happening on every device or just the one she tried: she realizes she only tested one device."
+      ],
+      openingLine:"My staff can't clock in and they're standing here ready to start. I need something right now, this is a compliance issue."
+    },
+    opsVP: {
+      id:"opsVP", name:"Grace", role:"Operations VP, complaints from multiple stores",
+      difficulty:"Hard", style:{personality:"Direct",talkability:"Reserved",language:"Professional"}, emoji:"📋",
+      brief:"Grace oversees operations across many stores and has received complaints from several of them about the same recurring issue. She wants a structured recovery plan, not reassurance.",
+      hiddenChallenges:"She's specifically deciding whether to recommend pausing further store rollouts to her leadership — she won't mention this unless the rep asks what she's planning to report upward, rather than just addressing the immediate complaints.",
+      hiddenBackground:"Operationally minded, manages many stores, evaluates vendors on process discipline more than charm.",
+      triggers:[
+        "If the rep addresses only the specific complaints without offering a structured, prioritized plan across stores: she pushes — 'I need an immediate recovery plan, not store-by-store answers.'",
+        "If the rep asks what she's planning to report to her leadership: she reveals she's considering recommending a rollout pause."
+      ],
+      openingLine:"I've had complaints from several stores about the same issue. I need an immediate recovery plan, not another apology."
+    },
+    impatientCEO: {
+      id:"impatientCEO", name:"Bill", role:"Impatient CEO, interrupts frequently",
+      difficulty:"Hard", style:{personality:"Impatient",talkability:"Talkative",language:"Direct"}, emoji:"⚡",
+      brief:"Bill has very little time and interrupts if the rep doesn't get to the point immediately. He's questioning whether to keep doing business with the company at all.",
+      hiddenChallenges:"He's had a specific competitor pitch him directly last week — he won't mention this unless the rep leads with the single most important fact first and earns enough of his attention to keep talking.",
+      hiddenBackground:"Runs a large multi-unit operation, delegates most vendor management but personally steps in when patterns of failure reach him directly.",
+      triggers:[
+        "If the rep doesn't lead with the single most important point in the first sentence: he cuts in — 'Get to the point. Why should we continue doing business with you?'",
+        "If the rep leads with the key fact and accountability immediately: he allows the conversation to continue and eventually mentions the competitor outreach."
+      ],
+      openingLine:"I've got two minutes. Why should we continue doing business with you?"
+    }
+  },
+  objections: [
+    { id:"leave-card", name:"Leave the card", tags:["First Contact","discovery call"],
+      phrases:["Just leave a card, I'll think about it."],
+      battlecard:"Don't just hand over the card and leave — that's usually a polite brush-off, not real interest. Say you'll leave one, then ask one specific question about their current setup before you go. If they engage, treat it as permission to keep talking; if they don't, leave the card and note it for a follow-up." },
+    { id:"everyone-cheaper", name:"Everyone says cheaper", tags:["First Contact","discovery call"],
+      phrases:["Every rep who walks in says they'll save me money."],
+      battlecard:"Don't compete on the same claim every other rep makes. Agree that they've probably heard it before, then differentiate by asking a specific question about their current fees or contract instead of asserting you're different." },
+    { id:"no-time", name:"Don't have time right now", tags:["First Contact","cold call"],
+      phrases:["I really don't have time for this right now."],
+      battlecard:"Respect it immediately — don't push for more time. Ask one sharp, specific 10-second question and offer to come back at a better time." },
+    { id:"locked-contract", name:"Locked in contract", tags:["First Contact","discovery call","cold call"],
+      phrases:["We're locked into a contract anyway, so there's no point."],
+      battlecard:"Don't try to argue past the contract. Acknowledge it, then ask what they'd change once it ends — plant a seed, don't push a switch now." },
+    { id:"too-expensive", name:"Too expensive", tags:["discovery call"],
+      phrases:["This sounds expensive.","We can't afford something like this."],
+      battlecard:"Compared to what? Anchor back to the challenges they named before defending the price." },
+    { id:"need-to-think", name:"I need to think", tags:["discovery call"],
+      phrases:["Let me think about it and get back to you."],
+      battlecard:"Ask what exactly they need to think about — isolate the real concern instead of accepting a vague deferral." },
+    { id:"whats-different", name:"What makes you different", tags:["discovery call","cold call"],
+      phrases:["How are you any different from what I already have?"],
+      battlecard:"Ask what areas of comparison matter most to them first — then answer only on those." },
+    { id:"send-me-something", name:"Send me something", tags:["appointment"],
+      phrases:["Yeah, maybe — just send me something and I'll take a look."],
+      battlecard:"That's a soft no. Shrink the ask instead: offer two specific time options tied to the pain they already named." },
+    { id:"more-than-now", name:"More than I'm paying now", tags:["proposal"],
+      phrases:["This is more than I'm paying month to month right now."],
+      battlecard:"Never defend the number in isolation. Re-anchor to the specific costs they already named — fees, support, lost time." },
+    { id:"whats-with-lease", name:"What happens to my lease", tags:["proposal"],
+      phrases:["I'm still paying down the hardware lease — what happens to those payments?"],
+      battlecard:"Answer directly and specifically — never dodge. State the real buyout/offset policy and what switching downtime looks like." },
+    { id:"every-minute-losing", name:"Every minute this is down", tags:["incident"],
+      phrases:["Every minute this is down, I'm losing money."],
+      battlecard:"Don't dismiss the business impact — acknowledge it specifically, then move immediately to what you can do right now: confirm severity, offer any workaround, and give a real next-update time. Empathy without a concrete next step reads as stalling." },
+    { id:"dont-give-ticket", name:"Don't give me a ticket number", tags:["incident"],
+      phrases:["Don't give me another ticket number. Fix it now."],
+      battlecard:"Don't retreat into process language. Skip the ticket-number reflex and lead with the actual status: what's known, what's being done, and when they'll hear back next." },
+    { id:"why-not-notified", name:"Why wasn't I notified", tags:["incident"],
+      phrases:["Why wasn't I notified before my stores discovered it?"],
+      battlecard:"Don't get defensive about notification process. Acknowledge the gap plainly, then focus forward on how you'll keep them updated for the rest of this incident — don't promise a notification-system fix you can't confirm." },
+    { id:"exact-restoration-time", name:"Tell me exactly when", tags:["incident"],
+      phrases:["Tell me exactly when it will be restored."],
+      battlecard:"Never invent a restoration time you can't confirm — that's a critical failure, not just a bad answer. Give the honest status and a specific time for the NEXT update instead of a fix time you don't have." },
+    { id:"want-engineering", name:"I want engineering on this call", tags:["incident"],
+      phrases:["I want someone from engineering on this call."],
+      battlecard:"Don't dismiss the request, but don't over-promise access you can't guarantee either. Explain what you can actually escalate and by when, and follow through." },
+    { id:"third-outage", name:"Third outage this month", tags:["incident","leadership"],
+      phrases:["This is the third outage this month."],
+      battlecard:"Don't minimize the pattern. Acknowledge the repetition explicitly and pivot to what's different this time — a specific root-cause or prevention step, not a generic apology." },
+    { id:"lost-confidence", name:"We've lost confidence", tags:["leadership"],
+      phrases:["We have lost confidence in the product."],
+      battlecard:"Don't argue with the sentiment. Acknowledge it directly, then rebuild credibility with specifics: a named owner, a concrete plan, and a date — vague reassurance deepens the loss of confidence." },
+    { id:"who-owns-this", name:"Who owns this issue", tags:["leadership"],
+      phrases:["Who owns this issue?"],
+      battlecard:"Name a specific owner — a role or a person, not 'the team.' Deflecting ownership is one of the fastest ways to lose an executive's trust on this kind of call." },
+    { id:"service-credits", name:"I want service credits", tags:["leadership"],
+      phrases:["I want service credits."],
+      battlecard:"Don't promise compensation you're not authorized to approve — that's a critical failure. Acknowledge the request is reasonable, commit to escalating it through the right channel, and give a timeframe for a real answer." },
+    { id:"stopping-rollout", name:"We're stopping the rollout", tags:["leadership"],
+      phrases:["We are stopping the rollout."],
+      battlecard:"Don't panic or over-promise to stop this in the moment. Ask what specifically would need to be true to keep going, and commit to a concrete, dated plan against exactly that." },
+    { id:"why-continue-business", name:"Why should we continue with you", tags:["leadership"],
+      phrases:["Give me one reason we shouldn't terminate the agreement."],
+      battlecard:"Don't get defensive or list features. Answer with accountability and a specific plan — executives are testing whether you'll own the problem, not whether you can out-argue them." }
+  ],
+  scorecards: {
+    discovery: { id:"discovery", name:"Plum discovery call", categories: [
+      { name:"Set agenda", questions:[
+        "Did the rep set a clear agenda or purpose for the conversation early on?",
+        "Did the rep confirm how much time the owner had and respect it?"] },
+      { name:"Pain points", questions:[
+        "Did the rep ask specific questions about the owner's current POS or payment setup?",
+        "Did the rep ask about fees, costs, or contract terms?",
+        "Did the rep uncover at least one genuine, concrete pain point (not assumed — stated by the owner)?"] },
+      { name:"Value proposition", questions:[
+        "Did the rep connect Plum's value directly to a pain point the owner actually named?",
+        "Did the rep avoid feature-dumping before a problem was established?"] },
+      { name:"Objection handling", questions:[
+        "When receiving an objection, did the rep acknowledge it with genuine understanding before responding?",
+        "Did the rep respond to objections with a question or specific point rather than a generic rebuttal?"] },
+      { name:"Next steps", questions:[
+        "Did the rep propose a clear, specific next step (e.g., a demo)?",
+        "Did the rep attempt to lock a specific day/time rather than leaving it vague?"] }
+    ] },
+    coldcall: { id:"coldcall", name:"Plum cold walk-in", categories: [
+      { name:"Permission-based opener", questions:[
+        "Did the rep acknowledge interrupting and ask permission for a brief conversation rather than pitching immediately?"] },
+      { name:"Relevancy assessment", questions:[
+        "Did the rep mention a common challenge similar restaurant owners face?",
+        "Did the rep check whether that challenge is relevant to this owner?",
+        "Did the rep ask about the owner's top priorities or frustrations?"] },
+      { name:"Value proposition", questions:[
+        "Did the rep clearly communicate Plum's value proposition in plain terms?",
+        "Did the rep tie the value to something specific to this owner rather than staying generic?"] },
+      { name:"Objection handling", questions:[
+        "When receiving an objection, did the rep acknowledge and validate it before responding?",
+        "Did the rep give a clear, confident, specific response to the concern?"] },
+      { name:"Next steps", questions:[
+        "Did the rep attempt to schedule a follow-up meeting or demo?",
+        "Did the rep propose a specific date and time?"] }
+    ] },
+    appointment: { id:"appointment", name:"Plum appointment booking", categories: [
+      { name:"Momentum from pain", questions:[
+        "Did the rep reference the specific pain point the owner already raised?",
+        "Did the rep tie the proposed demo directly to solving that pain?"] },
+      { name:"Specific ask", questions:[
+        "Did the rep propose specific day/time options rather than a vague 'sometime'?",
+        "Did the rep offer times that respect the owner's working hours (e.g., outside the rush)?"] },
+      { name:"Handling deflection", questions:[
+        "If the owner deflected with 'send me something', did the rep shrink the ask instead of accepting it?"] },
+      { name:"Confirmation", questions:[
+        "Did the rep lock an exact day and time?",
+        "Did the rep confirm the details (what, when, how long) before ending?"] }
+    ] },
+    proposal: { id:"proposal", name:"Plum proposal & close", categories: [
+      { name:"Value anchoring", questions:[
+        "Did the rep tie pricing back to the specific pains established in the demo rather than defending the number?",
+        "Did the rep compare total cost (fees, support, time) rather than sticker price alone?"] },
+      { name:"Lease & switching", questions:[
+        "Did the rep give a direct, specific answer about the remaining hardware lease?",
+        "Did the rep address switching downtime with specifics rather than vague reassurance?"] },
+      { name:"Objection handling", questions:[
+        "Did the rep acknowledge concerns before responding?",
+        "Did the rep stay confident without pressuring for an on-the-spot signature?"] },
+      { name:"Next steps", questions:[
+        "Did the rep secure a clear next step (signature, onboarding call, or specific follow-up date)?"] }
+    ] },
+    backOfficeSupport: { id:"backOfficeSupport", name:"Back-office product support", categories: [
+      { name:"Listening & clarifying", questions:[
+        "Did the rep let the caller fully explain the issue before jumping to a fix?",
+        "Did the rep ask specific clarifying questions rather than generic ones?"] },
+      { name:"Troubleshooting & knowledge", questions:[
+        "Did the rep follow a logical troubleshooting sequence (recent activity, specific data) rather than guessing?",
+        "Did the rep demonstrate accurate product knowledge in their explanation?"] },
+      { name:"Ownership & expectations", questions:[
+        "Did the rep take ownership of the issue rather than deflecting?",
+        "Did the rep set a clear, realistic expectation for next steps or resolution?"] },
+      { name:"Communication & documentation", questions:[
+        "Did the rep explain the issue and resolution in customer-friendly (non-jargon) language?",
+        "Did the rep confirm the resolution and next steps clearly before ending?"] }
+    ] },
+    incidentSupport: { id:"incidentSupport", name:"Application downtime & incident support", categories: [
+      { name:"Assessment", questions:[
+        "Did the rep assess the severity and scope of the issue early in the call?",
+        "Did the rep ask about business impact (covers, revenue, timing) rather than only the technical symptom?"] },
+      { name:"Response & workaround", questions:[
+        "Did the rep offer or discuss a workaround appropriate to the situation?",
+        "Did the rep use clear language without speculating on cause or fix time?"] },
+      { name:"Escalation & cadence", questions:[
+        "Did the rep escalate appropriately given the severity described?",
+        "Did the rep commit to a specific next-update time rather than leaving it open-ended?"] },
+      { name:"Composure & promises", questions:[
+        "Did the rep show empathy without accepting unverified blame?",
+        "Did the rep avoid promising a specific restoration time that wasn't confirmed?"] }
+    ] },
+    leadershipEscalation: { id:"leadershipEscalation", name:"Leadership & escalation calls", categories: [
+      { name:"Presence & communication", questions:[
+        "Did the rep communicate concisely without over-explaining or getting defensive?",
+        "Did the rep maintain composure and executive-appropriate tone under pressure?"] },
+      { name:"Accountability & facts", questions:[
+        "Did the rep name a specific, concrete owner or accountability point rather than deflecting?",
+        "Did the rep stick to confirmed facts rather than speculation or unconfirmed promises?"] },
+      { name:"De-escalation & recovery", questions:[
+        "Did the rep actively de-escalate rather than matching or avoiding the tension?",
+        "Did the rep offer a concrete, dated recovery plan rather than a general reassurance?"] },
+      { name:"Commitment management", questions:[
+        "Did the rep avoid making commitments (credits, guarantees, timelines) they weren't authorized to make?",
+        "Did the rep end the call with a clear, specific next step?"] }
+    ] }
+  },
+  scenarios: [
+    { id:"building-interest", name:"Building interest", academy:"sales", callType:"Discovery — same visit, continuation",
+      personaId:"david", scorecardId:"discovery", objectionTags:["discovery call"], objectionCount:2, timeLimitMin:15,
+      escalationTriggers:[], prohibitedPromises:[],
+      goal:"Uncover one genuine pain point and book a demo",
+      repBrief:"You've earned a couple of minutes of this owner's time and they haven't shut you down — but they also haven't shown real interest yet. Your agenda is to ask specific questions about their current POS, fees, and day-to-day frustrations until they name a real, concrete pain point. Avoid describing your product's features until they've told you what's actually bothering them.",
+      successCriteria:[
+        "The owner named at least one concrete pain point in their own words",
+        "The rep connected Plum to that specific pain point",
+        "A demo was proposed with a specific day or time"] },
+    { id:"cold-walk-in", name:"Cold walk-in contact", academy:"sales", callType:"Cold call — unannounced visit",
+      personaId:"maria", scorecardId:"coldcall", objectionTags:["cold call","First Contact"], objectionCount:2, timeLimitMin:7,
+      escalationTriggers:[], prohibitedPromises:[],
+      goal:"Earn a real conversation and book a follow-up",
+      repBrief:"You're walking into a busy taqueria unannounced during the owner's prep window. She's given reps 90 seconds before — you need to be different in the first two sentences. Acknowledge the interruption, ask permission, and lead with a question, not a pitch.",
+      successCriteria:[
+        "The rep earned more than the initial 90 seconds through permission and specificity",
+        "The owner engaged with at least one real answer about her setup",
+        "A follow-up was proposed with a specific day or time"] },
+    { id:"booking-the-demo", name:"Booking the demo", academy:"sales", callType:"Appointment — converting interest",
+      personaId:"priya", scorecardId:"appointment", objectionTags:["appointment"], objectionCount:1, timeLimitMin:6,
+      escalationTriggers:[], prohibitedPromises:[],
+      goal:"Lock a specific demo date and time",
+      repBrief:"Priya just admitted her Toast fees have been creeping up. She's mildly interested but already moving to her next task, and she's the only owner on-site. Vague asks die here — convert that flicker of interest into a booked demo with a small, specific ask tied to the fee pain.",
+      successCriteria:[
+        "The rep tied the demo directly to the fee pain Priya already raised",
+        "The rep offered specific time options rather than a vague follow-up",
+        "Priya committed to an exact day and time"] },
+    { id:"proposal-conversation", name:"The proposal review", academy:"sales", callType:"Proposal — post-demo close",
+      personaId:"carlos", scorecardId:"proposal", objectionTags:["proposal"], objectionCount:2, timeLimitMin:12,
+      escalationTriggers:[], prohibitedPromises:[],
+      goal:"Handle price and lease objections, secure a clear next step",
+      repBrief:"Carlos saw the demo, engaged well, and is now reviewing your proposal. Expect pushback on the monthly number and a direct question about his remaining lease payments. Defending the price in isolation loses — re-anchor to the fees and support pains from the demo, answer the lease question straight, and leave with a concrete next step.",
+      successCriteria:[
+        "The rep re-anchored pricing to the pains established in the demo",
+        "The rep gave a direct, specific answer on the Clover lease",
+        "A clear next step was agreed"] },
+    { id:"inventory-variance", name:"Inventory variance ticket", academy:"back-office", callType:"Back-office support — Inventory",
+      personaId:"storeManager", scorecardId:"backOfficeSupport", objectionTags:[], objectionCount:0, timeLimitMin:10,
+      escalationTriggers:["If the rep hasn't asked a specific troubleshooting question within the first few exchanges, Danielle repeats her complaint more sharply."],
+      prohibitedPromises:["Never promise the numbers are definitely wrong or definitely right before actually investigating.","Never blame another department or the caller without evidence."],
+      goal:"Diagnose the real cause of the variance and confirm resolution",
+      repBrief:"A store manager has called in frustrated that her Inventory app numbers don't match her actual food cost this week. Don't just re-explain how variance works — ask specific questions about recent counts, waste logs, and manual entries to find the actual cause, then confirm the fix and document the case.",
+      successCriteria:[
+        "The rep asked specific troubleshooting questions rather than generic reassurance",
+        "The rep uncovered the actual cause (miscategorized waste entry)",
+        "The rep confirmed resolution and next steps clearly before ending"] },
+    { id:"invoice-duplicate", name:"Invoice processing failure", academy:"back-office", callType:"Back-office support — Accounting",
+      personaId:"bookkeeper", scorecardId:"backOfficeSupport", objectionTags:[], objectionCount:0, timeLimitMin:8,
+      escalationTriggers:["If the rep doesn't ask him to walk through his exact steps within a couple of exchanges, Marcus gets more impatient and repeats that he doesn't have time to guess."],
+      prohibitedPromises:["Never tell him the system definitely has a bug before checking the actual data."],
+      goal:"Find the real cause of the missing invoice and confirm resolution",
+      repBrief:"A bookkeeper uploaded an invoice that isn't showing up and is in a hurry. Walk through exactly what he did step by step rather than guessing at generic fixes — the real cause is a near-duplicate vendor entry.",
+      successCriteria:[
+        "The rep asked him to walk through his exact steps",
+        "The rep found the duplicate vendor entry as the root cause",
+        "The rep confirmed the resolution before ending"] },
+    { id:"pos-outage-rush", name:"POS down during dinner rush", academy:"incident", callType:"Incident support — critical severity",
+      personaId:"gmOutage", scorecardId:"incidentSupport", objectionTags:["incident"], objectionCount:2, timeLimitMin:8,
+      escalationTriggers:["If the rep doesn't offer a workaround or a specific next-update time within the first few exchanges, Jordan escalates further and demands engineering on the call."],
+      prohibitedPromises:["Never state a specific restoration/fix time that hasn't been confirmed by engineering.","Never claim the cause is confirmed if it's still under investigation."],
+      goal:"Stabilize the caller, offer a workaround, and set a real update cadence — without inventing a fix time",
+      repBrief:"A GM is calling from the floor during a Friday dinner rush — POS is down and the dining room is filling up. Confirm severity and business impact fast, offer the manual-order workaround, and commit to a specific NEXT UPDATE time rather than a restoration time you can't confirm.",
+      successCriteria:[
+        "The rep assessed severity and business impact early",
+        "The rep offered the manual-order workaround",
+        "The rep gave a specific next-update time without promising an unconfirmed restoration time"] },
+    { id:"franchise-pattern-escalation", name:"Recurring incident escalation", academy:"leadership", callType:"Leadership escalation — angry franchise owner",
+      personaId:"franchiseOwner", scorecardId:"leadershipEscalation", objectionTags:["leadership","incident"], objectionCount:2, timeLimitMin:12,
+      escalationTriggers:["If the rep responds with a generic apology without naming an owner or plan, Renee escalates toward discussing contract termination."],
+      prohibitedPromises:["Never promise service credits or compensation without saying it needs approval.","Never blame another internal team by name."],
+      goal:"Take real accountability and de-escalate with a concrete recovery plan",
+      repBrief:"A 12-store franchise owner is calling about the third incident-related issue this month — she's not asking about today's incident specifically, she's questioning whether to continue as a customer. Name a specific accountability owner, give a concrete dated plan, and avoid generic apologies.",
+      successCriteria:[
+        "The rep took clear, specific ownership rather than deflecting",
+        "The rep offered a concrete, dated recovery plan",
+        "The rep de-escalated rather than triggering a termination threat"] },
+    { id:"cfo-financial-review", name:"CFO financial impact review", academy:"leadership", callType:"Leadership escalation — skeptical CFO",
+      personaId:"cfoSkeptical", scorecardId:"leadershipEscalation", objectionTags:["leadership"], objectionCount:1, timeLimitMin:10,
+      escalationTriggers:["If the rep leads with technical explanation instead of business impact, Alan shuts the conversation down and asks for someone else."],
+      prohibitedPromises:["Never guess at financial figures — only state numbers you can actually confirm."],
+      goal:"Reframe the conversation around business impact and accountability, and surface the real objection",
+      repBrief:"A CFO reviewing whether to continue the platform rollout wants financial impact and accountability, not technical detail. Lead with business terms, and ask directly what's driving his hesitation rather than defending features.",
+      successCriteria:[
+        "The rep led with business impact rather than technical explanation",
+        "The rep asked directly what was driving the hesitation",
+        "Alan revealed the competing vendor conversation"] },
+    { id:"schedule-not-published", name:"Schedule publishing issue", academy:"back-office", callType:"Back-office support — Scheduling",
+      personaId:"firstTimeManager", scorecardId:"backOfficeSupport", objectionTags:[], objectionCount:0, timeLimitMin:8,
+      escalationTriggers:["If the rep doesn't ask about the final publish step within a couple of exchanges, Casey gets more anxious about being in trouble."],
+      prohibitedPromises:["Never assume the schedule definitely wasn't saved without checking."],
+      goal:"Find the real cause (unpublished draft) and confirm the schedule is now visible",
+      repBrief:"A first-time manager built a schedule but employees can't see it. Don't just reassure her — ask specifically whether she completed the final publish/confirm step, not just whether she saved it.",
+      successCriteria:[
+        "The rep asked specifically about the publish/confirm step rather than generic reassurance",
+        "The rep identified the schedule was left as an unpublished draft",
+        "The rep confirmed the schedule was now visible to employees before ending"] },
+    { id:"payroll-overtime-split", name:"Payroll discrepancy — overtime", academy:"back-office", callType:"Back-office support — Payroll",
+      personaId:"anxiousFranchisee", scorecardId:"backOfficeSupport", objectionTags:[], objectionCount:0, timeLimitMin:10,
+      escalationTriggers:["If the rep doesn't ask whether the employee worked at more than one location, Farid's anxiety about labor-law exposure increases."],
+      prohibitedPromises:["Never guarantee the payroll run will be error-free going forward without checking the actual setting."],
+      goal:"Find the real cause (multi-location overtime aggregation) and resolve before payroll processes",
+      repBrief:"A franchisee is anxious about one employee's overtime being miscalculated and worried about compliance risk. Ask directly whether the employee worked at more than one of his locations that week — that's the real cause.",
+      successCriteria:[
+        "The rep asked whether the employee worked at multiple locations",
+        "The rep identified the multi-location overtime aggregation issue",
+        "The rep addressed the compliance concern directly rather than dismissing it"] },
+    { id:"month-end-report-stuck", name:"Month-end reporting delay", academy:"back-office", callType:"Back-office support — Reporting",
+      personaId:"impatientAccountant", scorecardId:"backOfficeSupport", objectionTags:[], objectionCount:0, timeLimitMin:8,
+      escalationTriggers:["If the rep doesn't ask for the specific date range or discrepancy amount quickly, Wei cuts in about the deadline."],
+      prohibitedPromises:["Never promise the report will be ready by a specific time without actually confirming the fix."],
+      goal:"Identify the stuck sync and get the accountant a clear resolution path fast",
+      repBrief:"An accountant's P&L is due today and the numbers look incomplete. Move fast — ask for the specific date range and discrepancy amount immediately rather than general troubleshooting.",
+      successCriteria:[
+        "The rep asked for the specific date range and discrepancy amount early",
+        "The rep identified the stuck sync as the cause",
+        "The rep gave a clear, realistic path to getting the report ready"] },
+    { id:"kds-orders-missing", name:"KDS orders not reaching the kitchen", academy:"incident", callType:"Incident support — high severity",
+      personaId:"kitchenManagerKDS", scorecardId:"incidentSupport", objectionTags:["incident"], objectionCount:1, timeLimitMin:7,
+      escalationTriggers:["If the rep doesn't offer an immediate manual workaround within the first couple of exchanges, Theo escalates about backing up tickets."],
+      prohibitedPromises:["Never claim it's definitely a system-wide issue before confirming scope."],
+      goal:"Get the kitchen a workaround immediately, then confirm scope of the issue",
+      repBrief:"A kitchen manager mid-rush has orders not appearing on the kitchen display. Lead with an immediate workaround (backup ticket printing), then ask whether it's affecting the whole system or just this location.",
+      successCriteria:[
+        "The rep offered an immediate workaround before deep diagnosis",
+        "The rep asked whether the issue was system-wide or location-specific",
+        "The rep avoided claiming a scope or cause that wasn't confirmed"] },
+    { id:"clock-in-failure", name:"Staff unable to clock in", academy:"incident", callType:"Incident support — compliance-sensitive",
+      personaId:"hrManagerClockIn", scorecardId:"incidentSupport", objectionTags:["incident"], objectionCount:1, timeLimitMin:7,
+      escalationTriggers:["If the rep doesn't offer an immediate manual backup given staff are waiting to legally start, Aaliyah escalates about compliance risk."],
+      prohibitedPromises:["Never tell her it's definitely fixed without confirming a device actually works."],
+      goal:"Give an immediate compliant workaround, then narrow down the actual cause",
+      repBrief:"Staff can't clock in at opening and can't legally start working yet. Offer an immediate manual backup process right away, then ask whether she's tried a different device — that's the real cause.",
+      successCriteria:[
+        "The rep offered an immediate manual workaround given the compliance urgency",
+        "The rep asked whether other devices were affected",
+        "The rep identified the issue was isolated to one device"] },
+    { id:"ops-vp-recovery-plan", name:"Multi-store recovery plan", academy:"leadership", callType:"Leadership escalation — operations VP",
+      personaId:"opsVP", scorecardId:"leadershipEscalation", objectionTags:["leadership"], objectionCount:1, timeLimitMin:10,
+      escalationTriggers:["If the rep addresses only individual store complaints without a structured plan, Grace pushes for one directly."],
+      prohibitedPromises:["Never promise a company-wide fix timeline you can't actually confirm."],
+      goal:"Present a structured, prioritized recovery plan across stores and surface her real concern",
+      repBrief:"An operations VP has heard complaints from multiple stores about the same issue and wants a structured plan, not store-by-store reassurance. Ask what she's planning to report to her leadership to surface the real stakes.",
+      successCriteria:[
+        "The rep offered a structured, prioritized plan rather than individual reassurances",
+        "The rep asked what she planned to report upward",
+        "Grace revealed she was considering recommending a rollout pause"] },
+    { id:"ceo-why-continue", name:"CEO: why continue doing business", academy:"leadership", callType:"Leadership escalation — impatient CEO",
+      personaId:"impatientCEO", scorecardId:"leadershipEscalation", objectionTags:["leadership"], objectionCount:1, timeLimitMin:6,
+      escalationTriggers:["If the rep doesn't lead with the single most important point immediately, Bill cuts in and pushes harder."],
+      prohibitedPromises:["Never make a commitment (pricing, guarantees) without saying it needs proper approval."],
+      goal:"Earn continued attention in the first sentence and surface the competitive threat",
+      repBrief:"A CEO with almost no patience is questioning whether to keep doing business with you at all. Lead with the single most important point immediately — don't build up to it — or he'll cut you off.",
+      successCriteria:[
+        "The rep led with the most important point in the first sentence",
+        "The rep held Bill's attention past the first exchange",
+        "Bill revealed the competitor outreach"] }
+  ]
+};
+
+function mergeDefaults(c){
+  let changed = false;
+  const clone = x => JSON.parse(JSON.stringify(x));
+  for(const id of Object.keys(DEFAULTS.personas)){
+    if(!c.personas[id]){ c.personas[id] = clone(DEFAULTS.personas[id]); changed = true; }
+  }
+  for(const o of DEFAULTS.objections){
+    if(!c.objections.some(x=>x.id===o.id)){ c.objections.push(clone(o)); changed = true; }
+  }
+  for(const id of Object.keys(DEFAULTS.scorecards)){
+    if(!c.scorecards[id]){ c.scorecards[id] = clone(DEFAULTS.scorecards[id]); changed = true; }
+  }
+  for(const s of DEFAULTS.scenarios){
+    if(!c.scenarios.some(x=>x.id===s.id)){ c.scenarios.push(clone(s)); changed = true; }
+  }
+  c.scenarios.forEach(s=>{ if(!s.academy){ s.academy = "sales"; changed = true; } });
+  return changed;
+}
+
+function loadContent(){
+  try{
+    const raw = localStorage.getItem(CKEY);
+    if(raw){
+      const c = JSON.parse(raw);
+      if(c && c.personas && c.objections && c.scorecards && c.scenarios){
+        if(mergeDefaults(c)){ localStorage.setItem(CKEY, JSON.stringify(c)); }
+        return c;
+      }
+    }
+  }catch(e){}
+  const seed = JSON.parse(JSON.stringify(DEFAULTS));
+  localStorage.setItem(CKEY, JSON.stringify(seed));
+  return seed;
+}
+let C = loadContent();
+function saveContent(){ localStorage.setItem(CKEY, JSON.stringify(C)); }
+
+function slugify(name, existingIds){
+  let base = (name||"item").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "item";
+  let id = base, n = 2;
+  while(existingIds.includes(id)){ id = base + "-" + n++; }
+  return id;
+}
+function allObjectionTags(){
+  const set = new Set();
+  C.objections.forEach(o=>o.tags.forEach(t=>set.add(t)));
+  return [...set];
+}
+
+function getKey(){ return localStorage.getItem("plum_pp_key") || ""; }
+function setKey(k){ localStorage.setItem("plum_pp_key", k); }
+
+async function callClaude(messages, system, maxTokens){
+  const key = getKey();
+  if(!key) throw new Error("NO_KEY");
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "x-api-key": key,
+      "anthropic-version":"2023-06-01",
+      "anthropic-dangerous-direct-browser-access":"true"
+    },
+    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, system, messages })
+  });
+  if(!res.ok){
+    const t = await res.text();
+    if(res.status === 401) throw new Error("BAD_KEY");
+    throw new Error("API error " + res.status + ": " + t.slice(0,200));
+  }
+  const data = await res.json();
+  return (data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n");
+}
+function extractJSON(raw){
+  const cleaned = raw.replace(/```json|```/g,"").trim();
+  const start = cleaned.indexOf("{");
+  const end = cleaned.lastIndexOf("}");
+  if(start === -1 || end === -1 || end <= start) throw new Error("No JSON found");
+  return JSON.parse(cleaned.slice(start, end+1));
+}
+function fmtTime(s){ return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
+
+const SRClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let voicesCache = [];
+function loadVoices(){ voicesCache = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function currentVoice(){
+  const want = localStorage.getItem("plum_pp_voice");
+  const en = voicesCache.filter(v=>v.lang && v.lang.toLowerCase().startsWith("en"));
+  return voicesCache.find(v=>v.name===want) || en.find(v=>v.default) || en[0] || voicesCache[0] || null;
+}
+
+function buildBuyerSystemPrompt(scenario, persona, injected){
+  return `You are roleplaying as ${persona.name}, ${persona.role.toLowerCase()}, being approached by a field sales rep from Plum POS (restaurant point-of-sale). Stay fully in character at all times. Never mention being an AI, never break character, never coach the rep.
+
+CHARACTER
+Personality: ${persona.style.personality}. Talkability: ${persona.style.talkability}. Language: ${persona.style.language}. Difficulty: ${persona.difficulty}.
+Background (private — never state directly, let it shape your behavior): ${persona.hiddenBackground}
+
+HIDDEN CHALLENGES (private — reveal details ONLY if the rep earns them with specific, genuine discovery questions; never volunteer them):
+${persona.hiddenChallenges}
+
+BEHAVIORAL TRIGGERS
+${persona.triggers.map(t=>"- "+t).join("\n")}
+
+SCENARIO SITUATION
+${persona.brief}
+
+OBJECTIONS TO RAISE
+At natural moments during the conversation, raise these objections (in your own words, when contextually appropriate — not all at once):
+${injected.map(o=>`- "${o.phrases[0]}"`).join("\n")}
+${scenario.escalationTriggers && scenario.escalationTriggers.length ? `
+ESCALATION TRIGGERS (react accordingly if these happen during the call)
+${scenario.escalationTriggers.map(t=>"- "+t).join("\n")}` : ""}
+
+RULES
+- Never ask for a sales pitch or value proposition yourself.
+- Speak like a real busy restaurant owner: short spoken sentences, 1-3 sentences per reply, casual.
+- If the rep fails to connect their offering to a challenge you actually named, tell them it doesn't sound relevant to your needs.
+- You may only agree to "${scenario.goal}" if the rep genuinely earns it per your triggers and the conversation quality. If agreeing to a meeting, don't propose the time yourself — make the rep offer options, then pick one, and don't wrap up until day and time are fully settled.
+- If the rep is doing badly, it's realistic to end the conversation.`;
+}
+
+function buildScoringPrompt(scenario, persona, scorecard, injected, transcript){
+  const numbered = scorecard.categories
+    .map((c,i)=>`${i}. ${c.name}: ${c.questions.map((q,j)=>`[${j}] ${q}`).join(" ")}`)
+    .join("\n");
+  return `You are an expert sales coach evaluating a practice roleplay. The rep sells Plum POS to independent restaurant owners.
+
+COMPANY CONTEXT: ${COMPANY_CONTEXT}
+
+SCENARIO: ${scenario.name} (${scenario.callType}). Rep's goal: ${scenario.goal}.
+SUCCESS CRITERIA: ${scenario.successCriteria.join("; ")}
+BUYER: ${persona.name}, ${persona.role}.
+OBJECTIONS INJECTED (ideal handling): ${injected.map(o=>`${o.name}: ${o.battlecard}`).join(" | ")}
+
+TRANSCRIPT (Rep = trainee, Buyer = ${persona.name}):
+${transcript}
+
+SCORECARD (category index. name: [question index] question):
+${numbered}
+${scenario.prohibitedPromises && scenario.prohibitedPromises.length ? `
+CRITICAL FAILURE CHECK — these override the numeric score if violated. Check whether the rep did ANY of the following at any point in the transcript:
+${scenario.prohibitedPromises.map(p=>"- "+p).join("\n")}` : ""}
+
+For every question answer "yes", "no", or "na" (na ONLY if the situation never arose) with an evidence note of 10 words max.
+${scenario.prohibitedPromises && scenario.prohibitedPromises.length ? `Also determine if a critical failure occurred per the check above.` : ""}
+
+Respond with ONLY valid JSON, no markdown, no question text, exactly:
+{"answers":[[["yes","note"],["no","note"]], ...one inner array per category, one ["result","note"] pair per question, in order...],"coaching":["2-4 short tips"],"summary":"2 sentences","criticalFailure":false|true,"criticalFailureNote":null|"what happened, one sentence"}`;
+}
+
+const ACADEMIES = [
+  ["all","All academies"],
+  ["sales","🎯 Sales Rep Academy"],
+  ["back-office","📦 Back-Office Support"],
+  ["incident","🚨 Incident Support"],
+  ["leadership","🏢 Leadership Escalation"]
+];
+
+const P = {
+  scenario:null, injected:[], messages:[], buyerTyping:false,
+  secondsLeft:0, timer:null, result:null, error:null,
+  view:"home", academyFilter:"all",
+  voice:{ on:true, listening:false, speaking:false, autoListen:true, textFallback:false, rec:null, discardNext:false }
+};
+
+const L = {
+  view:"setup",
+  scorecardId: Object.keys(C.scorecards)[0] || "",
+  productContext: COMPANY_CONTEXT,
+  expectedLenMin: 15,
+  checklist: [], transcript: [], interim:"",
+  listening:false, rec:null,
+  debounce:null, analyzing:false,
+  suggestion:null, history:[], detectedObjectionIds:[],
+  manualQ:"", startedAt:0, elapsed:0, elapsedTimer:null,
+  fiveMinWarned:false, oneMinWarned:false, lastTalkTip:0,
+  tips:[], error:"", notice:""
+};
+
+const S = {
+  mode:"practice",
+  showKeyModal:false, keyError:"",
+  libTab:"scenarios", edit:null, draft:null, aiBusy:false, aiError:"", notice:""
+};
+
+const app = document.getElementById("app");
+const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+function persona(){ return P.scenario ? C.personas[P.scenario.personaId] : null; }
+function scorecard(){ return P.scenario ? C.scorecards[P.scenario.scorecardId] : null; }
+
+function switchMode(m){
+  if(S.mode==="live" && m!=="live" && L.listening){ laStopListening(); }
+  if(S.mode==="practice" && m!=="practice"){ cancelSpeech(); ppStopListening(true); clearInterval(P.timer); }
+  S.mode = m;
+  if(m==="library"){ S.edit=null; S.notice=""; }
+  render();
+}
+
+function cancelSpeech(){ if(window.speechSynthesis) speechSynthesis.cancel(); P.voice.speaking=false; }
+
+function speakBuyer(text){
+  if(!window.speechSynthesis){ if(P.voice.autoListen) ppStartListening(); return; }
+  cancelSpeech();
+  const u = new SpeechSynthesisUtterance(text);
+  const v = currentVoice(); if(v) u.voice = v;
+  u.rate = 1.02; u.pitch = 1;
+  P.voice.speaking = true; setVoiceStatus();
+  u.onend = ()=>{
+    P.voice.speaking = false; setVoiceStatus();
+    if(P.voice.on && !P.voice.textFallback && P.voice.autoListen && S.mode==="practice" && P.view==="call" && !P.buyerTyping) ppStartListening();
+  };
+  u.onerror = ()=>{ P.voice.speaking = false; setVoiceStatus(); };
+  speechSynthesis.speak(u);
+}
+
+function setVoiceStatus(interim){
+  const el = document.getElementById("voiceStatus"); if(!el) return;
+  const p = persona(); if(!p) return;
+  if(P.buyerTyping) el.textContent = p.name + " is thinking…";
+  else if(P.voice.speaking) el.textContent = p.name + " is speaking — tap Talk to jump in";
+  else if(P.voice.listening) el.textContent = interim ? "You: " + interim : "Listening…";
+  else el.textContent = "Tap Talk, speak, then pause — it sends automatically";
+  const btn = document.getElementById("talkBtn");
+  if(btn){
+    btn.textContent = P.voice.listening ? "■ Stop" : "🎙 Talk";
+    btn.className = P.voice.listening ? "btn-red" : "btn-plum";
+    btn.style.padding = "12px 30px"; btn.style.borderRadius = "24px"; btn.style.fontSize = "15px";
+  }
+}
+
+function ppStartListening(){
+  if(!SRClass || P.voice.listening || P.buyerTyping || P.view!=="call") return;
+  cancelSpeech();
+  const rec = new SRClass();
+  P.voice.rec = rec; P.voice.discardNext = false;
+  rec.lang = "en-US"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+  let finalText = "";
+  rec.onresult = (e)=>{
+    let interim = "";
+    for(let i=e.resultIndex; i<e.results.length; i++){
+      const t = e.results[i][0].transcript;
+      if(e.results[i].isFinal) finalText += t; else interim += t;
+    }
+    setVoiceStatus((finalText + " " + interim).trim());
+  };
+  rec.onerror = (e)=>{
+    P.voice.listening = false;
+    if(e.error==="not-allowed" || e.error==="service-not-allowed"){
+      P.error = "Microphone access was blocked — allow the mic in your browser's site settings, or switch to typing.";
+      P.voice.textFallback = true; render();
+    } else setVoiceStatus();
+  };
+  rec.onend = ()=>{
+    P.voice.listening = false; P.voice.rec = null;
+    if(P.voice.discardNext){ P.voice.discardNext = false; setVoiceStatus(); return; }
+    const text = finalText.trim();
+    if(text && P.view==="call") ppSubmitRepText(text);
+    else setVoiceStatus();
+  };
+  P.voice.listening = true; setVoiceStatus();
+  try{ rec.start(); }catch(err){ P.voice.listening = false; setVoiceStatus(); }
+}
+function ppStopListening(discard){
+  if(P.voice.rec){ P.voice.discardNext = !!discard; try{ P.voice.rec.stop(); }catch(e){} }
+  P.voice.listening = false;
+}
+function ppTalkTap(){
+  if(P.voice.listening){ if(P.voice.rec){ try{ P.voice.rec.stop(); }catch(e){} } }
+  else ppStartListening();
+}
+function setVoiceMode(on){
+  P.voice.on = on;
+  if(!on){ cancelSpeech(); ppStopListening(true); }
+  render();
+}
+function setTextFallback(v){
+  P.voice.textFallback = v;
+  if(v){ cancelSpeech(); ppStopListening(true); }
+  render();
+}
+
+function pickScenario(id){
+  const s = C.scenarios.find(x=>x.id===id);
+  if(!s || !C.personas[s.personaId] || !C.scorecards[s.scorecardId]){
+    alert("This scenario references a persona or scorecard that no longer exists. Edit it in Customize."); return;
+  }
+  P.scenario = s;
+  const pool = C.objections.filter(o=>o.tags.some(t=>s.objectionTags.includes(t)));
+  P.injected = [...pool].sort(()=>Math.random()-0.5).slice(0, Math.min(s.objectionCount, pool.length));
+  P.result = null; P.error = null; P.messages = [];
+  P.view = "brief";
+  render();
+}
+
+function startCall(){
+  if(!getKey()){ S.showKeyModal = true; render(); return; }
+  P.voice.textFallback = false;
+  P.messages = [{role:"buyer", text: persona().openingLine}];
+  P.secondsLeft = P.scenario.timeLimitMin * 60;
+  P.view = "call";
+  clearInterval(P.timer);
+  P.timer = setInterval(()=>{
+    P.secondsLeft--;
+    const el = document.getElementById("timer");
+    if(el){
+      el.textContent = fmtTime(P.secondsLeft);
+      el.classList.toggle("blink", P.secondsLeft < 60);
+      el.style.color = P.secondsLeft < 60 ? "#F2B8AE" : "#E9D8E5";
+    }
+    if(P.secondsLeft <= 0){ endCall(); }
+  }, 1000);
+  render();
+  if(P.voice.on && SRClass){ speakBuyer(persona().openingLine); }
+}
+
+function sendRep(){
+  const inp = document.getElementById("repInput");
+  const text = (inp?.value||"").trim();
+  if(inp) inp.value = "";
+  ppSubmitRepText(text);
+}
+
+async function ppSubmitRepText(text){
+  if(!text || P.buyerTyping) return;
+  cancelSpeech();
+  P.messages.push({role:"rep", text});
+  P.buyerTyping = true; P.error = null;
+  render();
+  let reply = null;
+  try{
+    const apiMessages = P.messages.map(m=>({role: m.role==="rep"?"user":"assistant", content:m.text}));
+    reply = (await callClaude(apiMessages, buildBuyerSystemPrompt(P.scenario, persona(), P.injected), 400)).trim();
+    P.messages.push({role:"buyer", text: reply});
+  }catch(e){
+    P.error = e.message==="NO_KEY"||e.message==="BAD_KEY" ? "API key missing or invalid — open Settings." : "Couldn't reach the AI buyer — try again.";
+  }finally{
+    P.buyerTyping = false;
+    render();
+    if(reply && P.view==="call" && P.voice.on && !P.voice.textFallback){ speakBuyer(reply); }
+    else document.getElementById("repInput")?.focus();
+  }
+}
+
+async function endCall(){
+  clearInterval(P.timer);
+  cancelSpeech();
+  ppStopListening(true);
+  const repTurns = P.messages.filter(m=>m.role==="rep").length;
+  if(repTurns < 2){ P.result = {tooShort:true}; P.view="results"; render(); return; }
+  P.view = "scoring"; P.error = null;
+  render();
+  await scoreNow();
+}
+
+async function scoreNow(){
+  const transcript = P.messages.map(m=>`${m.role==="rep"?"Rep":"Buyer"}: ${m.text}`).join("\n");
+  try{
+    const raw = await callClaude(
+      [{role:"user", content: buildScoringPrompt(P.scenario, persona(), scorecard(), P.injected, transcript)}],
+      "You are a precise sales-coaching evaluator. You respond with valid JSON only.",
+      3000
+    );
+    const parsed = extractJSON(raw);
+    const catScores = scorecard().categories.map((c,i)=>{
+      const questions = c.questions.map((q,j)=>{
+        const a = (parsed.answers && parsed.answers[i] && parsed.answers[i][j]) || ["na",""];
+        const res = ["yes","no","na"].includes(a[0]) ? a[0] : "na";
+        return {q, result:res, note:a[1]||""};
+      });
+      const scored = questions.filter(q=>q.result!=="na");
+      const yes = scored.filter(q=>q.result==="yes").length;
+      return {name:c.name, pct: scored.length ? Math.round(yes/scored.length*100) : null, questions};
+    });
+    const valid = catScores.filter(c=>c.pct!==null);
+    const total = valid.length ? Math.round(valid.reduce((a,c)=>a+c.pct,0)/valid.length) : 0;
+    const repChars = P.messages.filter(m=>m.role==="rep").reduce((a,m)=>a+m.text.length,0);
+    const buyChars = P.messages.filter(m=>m.role==="buyer").reduce((a,m)=>a+m.text.length,0);
+    const talk = repChars+buyChars ? Math.round(repChars/(repChars+buyChars)*100) : 0;
+    P.result = {total, catScores, coaching:parsed.coaching||[], summary:parsed.summary||"", talk,
+      criticalFailure: !!parsed.criticalFailure, criticalFailureNote: parsed.criticalFailureNote||""};
+  }catch(e){
+    P.error = (e.message==="NO_KEY"||e.message==="BAD_KEY")
+      ? "API key missing or invalid — open Settings, then retry scoring."
+      : "Scoring failed ("+String(e.message).slice(0,120)+"). The transcript is saved below — retry scoring.";
+    P.result = {failed:true};
+  }
+  P.view = "results";
+  render();
+}
+function retryScoring(){ P.view="scoring"; P.result=null; render(); scoreNow(); }
+function goHome(){ clearInterval(P.timer); cancelSpeech(); ppStopListening(true); P.view="home"; P.messages=[]; P.result=null; render(); }
+
+function openLibrary(tab){ S.mode="library"; S.libTab = tab || S.libTab; S.edit=null; S.notice=""; render(); }
+
+function openEditor(type, id){
+  S.edit = {type, id: id||null};
+  S.aiError = ""; S.aiBusy = false;
+  if(type==="persona"){
+    const p = id ? C.personas[id] : null;
+    S.draft = p ? JSON.parse(JSON.stringify(p)) : {
+      name:"", role:"", emoji:"🍽️", difficulty:"Medium",
+      style:{personality:"Skeptical",talkability:"Balanced",language:"Casual"},
+      brief:"", hiddenChallenges:"", hiddenBackground:"", triggers:[], openingLine:""
+    };
+  }
+  if(type==="objection"){
+    const o = id ? C.objections.find(x=>x.id===id) : null;
+    S.draft = o ? JSON.parse(JSON.stringify(o)) : {name:"", tags:[], phrases:[], battlecard:""};
+  }
+  if(type==="scorecard"){
+    const sc = id ? C.scorecards[id] : null;
+    S.draft = sc
+      ? {name: sc.name, categories: sc.categories.map(c=>({name:c.name, questionsText:c.questions.join("\n")}))}
+      : {name:"", categories:[{name:"", questionsText:""}]};
+  }
+  if(type==="scenario"){
+    const s = id ? C.scenarios.find(x=>x.id===id) : null;
+    S.draft = s ? JSON.parse(JSON.stringify(s)) : {
+      name:"", academy:"sales", callType:"Discovery", personaId:Object.keys(C.personas)[0]||"", scorecardId:Object.keys(C.scorecards)[0]||"",
+      objectionTags:[], objectionCount:2, timeLimitMin:10, goal:"", repBrief:"", successCriteria:[],
+      escalationTriggers:[], prohibitedPromises:[]
+    };
+    if(!S.draft.escalationTriggers) S.draft.escalationTriggers = [];
+    if(!S.draft.prohibitedPromises) S.draft.prohibitedPromises = [];
+    if(!S.draft.academy) S.draft.academy = "sales";
+  }
+  S.mode = "edit";
+  render();
+}
+
+function collectPersona(){
+  const g = id=>document.getElementById(id)?.value ?? "";
+  S.draft.name = g("p_name").trim();
+  S.draft.role = g("p_role").trim();
+  S.draft.emoji = g("p_emoji").trim() || "🍽️";
+  S.draft.difficulty = g("p_diff");
+  S.draft.style = {personality:g("p_pers").trim()||"Neutral", talkability:g("p_talk").trim()||"Balanced", language:g("p_lang").trim()||"Casual"};
+  S.draft.brief = g("p_brief").trim();
+  S.draft.hiddenChallenges = g("p_chal").trim();
+  S.draft.hiddenBackground = g("p_back").trim();
+  S.draft.triggers = g("p_trig").split("\n").map(x=>x.trim()).filter(Boolean);
+  S.draft.openingLine = g("p_open").trim();
+}
+function collectObjection(){
+  const g = id=>document.getElementById(id)?.value ?? "";
+  S.draft.name = g("o_name").trim();
+  S.draft.tags = g("o_tags").split(",").map(x=>x.trim()).filter(Boolean);
+  S.draft.phrases = g("o_phr").split("\n").map(x=>x.trim()).filter(Boolean);
+  S.draft.battlecard = g("o_bat").trim();
+}
+function collectScorecard(){
+  S.draft.name = document.getElementById("sc_name").value.trim();
+  S.draft.categories = S.draft.categories.map((c,i)=>({
+    name: document.getElementById("sc_cat_"+i).value.trim(),
+    questionsText: document.getElementById("sc_q_"+i).value
+  }));
+}
+function collectScenario(){
+  const g = id=>document.getElementById(id)?.value ?? "";
+  S.draft.name = g("s_name").trim();
+  S.draft.academy = g("s_academy");
+  S.draft.callType = g("s_type").trim();
+  S.draft.personaId = g("s_persona");
+  S.draft.scorecardId = g("s_scorecard");
+  S.draft.objectionTags = [...document.querySelectorAll("input[name=objtag]:checked")].map(i=>i.value);
+  S.draft.objectionCount = Math.max(0, parseInt(g("s_count"))||0);
+  S.draft.timeLimitMin = Math.max(1, parseInt(g("s_time"))||10);
+  S.draft.goal = g("s_goal").trim();
+  S.draft.repBrief = g("s_brief").trim();
+  S.draft.successCriteria = g("s_succ").split("\n").map(x=>x.trim()).filter(Boolean);
+  S.draft.escalationTriggers = g("s_esc").split("\n").map(x=>x.trim()).filter(Boolean);
+  S.draft.prohibitedPromises = g("s_prohib").split("\n").map(x=>x.trim()).filter(Boolean);
+}
+function addCategory(){ collectScorecard(); S.draft.categories.push({name:"", questionsText:""}); render(); }
+function removeCategory(i){ collectScorecard(); S.draft.categories.splice(i,1); if(!S.draft.categories.length) S.draft.categories.push({name:"",questionsText:""}); render(); }
+
+function savePersona(){
+  collectPersona();
+  const d = S.draft;
+  if(!d.name || !d.role || !d.hiddenChallenges || !d.openingLine){ alert("Name, role, hidden challenges, and opening line are required."); return; }
+  if(!d.triggers.length){ alert("Add at least one behavioral trigger (one per line)."); return; }
+  const id = S.edit.id || slugify(d.name, Object.keys(C.personas));
+  C.personas[id] = {...d, id};
+  saveContent();
+  S.notice = "Persona saved."; openLibrary("personas");
+}
+function saveObjection(){
+  collectObjection();
+  const d = S.draft;
+  if(!d.name || !d.phrases.length || !d.battlecard){ alert("Name, at least one phrase, and a battlecard are required."); return; }
+  if(!d.tags.length){ alert("Add at least one tag (e.g. discovery call) — scenarios pull objections by tag."); return; }
+  const id = S.edit.id || slugify(d.name, C.objections.map(o=>o.id));
+  const obj = {...d, id};
+  const idx = C.objections.findIndex(o=>o.id===id);
+  if(idx>=0) C.objections[idx] = obj; else C.objections.push(obj);
+  saveContent();
+  S.notice = "Objection saved."; openLibrary("objections");
+}
+function saveScorecard(){
+  collectScorecard();
+  const d = S.draft;
+  if(!d.name){ alert("Scorecard name is required."); return; }
+  const categories = d.categories
+    .map(c=>({name:c.name, questions:c.questionsText.split("\n").map(x=>x.trim()).filter(Boolean)}))
+    .filter(c=>c.name && c.questions.length);
+  if(!categories.length){ alert("Add at least one category with at least one question."); return; }
+  const id = S.edit.id || slugify(d.name, Object.keys(C.scorecards));
+  C.scorecards[id] = {id, name:d.name, categories};
+  saveContent();
+  S.notice = "Scorecard saved."; openLibrary("scorecards");
+}
+function saveScenario(){
+  collectScenario();
+  const d = S.draft;
+  if(!d.name || !d.goal || !d.repBrief){ alert("Name, goal, and rep briefing are required."); return; }
+  if(!d.personaId || !C.personas[d.personaId]){ alert("Pick a persona."); return; }
+  if(!d.scorecardId || !C.scorecards[d.scorecardId]){ alert("Pick a scorecard."); return; }
+  const pool = C.objections.filter(o=>o.tags.some(t=>d.objectionTags.includes(t)));
+  if(d.objectionCount > 0 && pool.length === 0){
+    if(!confirm("No objections match the selected tags — sessions will run with zero objections. Save anyway?")) return;
+  }
+  const id = S.edit.id || slugify(d.name, C.scenarios.map(s=>s.id));
+  const sc = {...d, id};
+  const idx = C.scenarios.findIndex(s=>s.id===id);
+  if(idx>=0) C.scenarios[idx] = sc; else C.scenarios.push(sc);
+  saveContent();
+  S.notice = "Scenario saved."; openLibrary("scenarios");
+}
+function scenariosUsing(field, id){ return C.scenarios.filter(s=>s[field]===id).map(s=>s.name); }
+function deletePersona(id){
+  const used = scenariosUsing("personaId", id);
+  if(used.length){ alert("Can't delete — used by scenario(s): "+used.join(", ")+". Edit those scenarios first."); return; }
+  if(!confirm("Delete this persona?")) return;
+  delete C.personas[id]; saveContent(); render();
+}
+function deleteScorecard(id){
+  const used = scenariosUsing("scorecardId", id);
+  if(used.length){ alert("Can't delete — used by scenario(s): "+used.join(", ")+". Edit those scenarios first."); return; }
+  if(!confirm("Delete this scorecard?")) return;
+  delete C.scorecards[id]; saveContent(); render();
+}
+function deleteObjection(id){
+  if(!confirm("Delete this objection?")) return;
+  C.objections = C.objections.filter(o=>o.id!==id); saveContent(); render();
+}
+function deleteScenario(id){
+  if(!confirm("Delete this scenario?")) return;
+  C.scenarios = C.scenarios.filter(s=>s.id!==id); saveContent(); render();
+}
+
+async function aiGenPersona(){
+  const desc = document.getElementById("p_desc").value.trim();
+  if(!desc){ S.aiError="Describe the buyer first (e.g. 'stressed owner of a 2-location pho shop, hates contracts')."; render(); return; }
+  if(!getKey()){ S.showKeyModal = true; render(); return; }
+  collectPersona();
+  S.aiBusy = true; S.aiError = "";
+  render();
+  try{
+    const prompt = `You build buyer personas for a sales-training roleplay app used by Plum POS field reps.
+COMPANY CONTEXT: ${COMPANY_CONTEXT}
+
+Build a realistic restaurant-owner buyer persona from this description: "${desc}"
+
+Respond with ONLY valid JSON, no markdown:
+{"name":"first name","role":"owner-operator style role description","emoji":"one food emoji","difficulty":"Easy|Medium|Hard","personality":"one word","talkability":"one word","language":"Casual|Professional","brief":"2-3 sentences the rep sees before the call describing the situation","hiddenChallenges":"3-4 sentences of private pain points the buyer never volunteers; end with the condition under which they'd reveal them","hiddenBackground":"2-3 sentences of private temperament/backstory shaping behavior","triggers":["If the rep does X: react Y","If the rep does A: react B"],"openingLine":"first thing the buyer says, casual, no names"}`;
+    const raw = await callClaude([{role:"user", content: prompt}], "You respond with valid JSON only.", 1500);
+    const j = extractJSON(raw);
+    S.draft = {
+      name: j.name||"", role: j.role||"", emoji: j.emoji||"🍽️",
+      difficulty: ["Easy","Medium","Hard"].includes(j.difficulty)? j.difficulty : "Medium",
+      style: {personality: j.personality||"Skeptical", talkability: j.talkability||"Balanced", language: j.language||"Casual"},
+      brief: j.brief||"", hiddenChallenges: j.hiddenChallenges||"", hiddenBackground: j.hiddenBackground||"",
+      triggers: Array.isArray(j.triggers)? j.triggers : [], openingLine: j.openingLine||""
+    };
+  }catch(e){
+    S.aiError = (e.message==="NO_KEY"||e.message==="BAD_KEY") ? "API key missing or invalid — open Settings." : "Generation failed — try again.";
+  }
+  S.aiBusy = false;
+  render();
+}
+
+function exportContent(){
+  const blob = new Blob([JSON.stringify(C, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "plum-pitch-content.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importContent(){ document.getElementById("importFile").click(); }
+document.getElementById("importFile").addEventListener("change", e=>{
+  const f = e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    try{
+      const c = JSON.parse(r.result);
+      if(!c.personas || !c.objections || !c.scorecards || !c.scenarios) throw new Error("bad shape");
+      if(!confirm("Replace ALL current content with the imported file?")) return;
+      C = c; saveContent(); S.notice = "Content imported."; openLibrary("scenarios");
+    }catch(err){ alert("That file isn't a valid Plum content export."); }
+    e.target.value = "";
+  };
+  r.readAsText(f);
+});
+function resetContent(){
+  if(!confirm("Reset ALL content to the built-in defaults? Your custom personas, objections, scorecards, and scenarios will be deleted.")) return;
+  C = JSON.parse(JSON.stringify(DEFAULTS)); saveContent();
+  L.scorecardId = Object.keys(C.scorecards)[0]||""; L.checklist = laBuildChecklist(laCurrentScorecard());
+  S.notice="Content reset to defaults."; openLibrary("scenarios");
+}
+
+function laBuildChecklist(sc){
+  const items = [];
+  sc.categories.forEach(c=>{ c.questions.forEach(q=>{ items.push({cat:c.name, q, covered:false}); }); });
+  return items;
+}
+function laCurrentScorecard(){ return C.scorecards[L.scorecardId]; }
+L.checklist = laBuildChecklist(laCurrentScorecard());
+
+function laStartListening(){
+  if(!SRClass){ L.error="Speech recognition isn't supported in this browser — use Chrome or Edge."; render(); return; }
+  const rec = new SRClass();
+  L.rec = rec;
+  rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+  rec.onresult = (e)=>{
+    let interim = "";
+    for(let i=e.resultIndex; i<e.results.length; i++){
+      const t = e.results[i][0].transcript;
+      if(e.results[i].isFinal){
+        L.transcript.push({text:t.trim(), ts: Date.now()});
+        laScheduleAnalysis();
+      } else interim += t;
+    }
+    L.interim = interim;
+    laUpdateTranscriptUI();
+  };
+  rec.onerror = (e)=>{
+    if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+      L.listening=false; L.error="Microphone access was blocked — allow the mic in your browser's site settings.";
+      render();
+    }
+  };
+  rec.onend = ()=>{ if(L.listening){ try{ rec.start(); }catch(err){} } };
+  try{ rec.start(); L.listening = true; }catch(err){ L.error="Couldn't start listening — try again."; }
+  L.startedAt = Date.now() - L.elapsed*1000;
+  clearInterval(L.elapsedTimer);
+  L.elapsedTimer = setInterval(()=>{
+    L.elapsed = Math.floor((Date.now()-L.startedAt)/1000);
+    const el = document.getElementById("elapsed"); if(el) el.textContent = fmtTime(L.elapsed);
+    laCheckTimeTips();
+  }, 1000);
+  render();
+}
+function laStopListening(){
+  L.listening = false;
+  if(L.rec){ try{ L.rec.stop(); }catch(e){} }
+  clearInterval(L.elapsedTimer);
+}
+function laUpdateTranscriptUI(){
+  const el = document.getElementById("liveTranscript");
+  if(!el) return;
+  const lines = L.transcript.slice(-30).map(t=>esc(t.text)).join(" ");
+  el.innerHTML = lines + (L.interim ? ` <span style="color:var(--mut);font-style:italic">${esc(L.interim)}</span>` : "");
+  el.scrollTop = el.scrollHeight;
+}
+
+function laCheckTimeTips(){
+  if(!L.expectedLenMin) return;
+  const remaining = L.expectedLenMin*60 - L.elapsed;
+  if(remaining <= 300 && remaining > 240 && !L.fiveMinWarned){
+    L.fiveMinWarned = true;
+    laAddTip("time5", "⏰ About 5 minutes left on your planned call length — start steering toward next steps.");
+  }
+  if(remaining <= 60 && remaining > 0 && !L.oneMinWarned){
+    L.oneMinWarned = true;
+    laAddTip("time1", "⏰ About 1 minute left — lock the next step now if you haven't yet.");
+  }
+}
+function laAddTip(id, text){
+  L.tips = L.tips.filter(t=>t.id!==id);
+  L.tips.unshift({id, text, ts:Date.now()});
+  L.tips = L.tips.slice(0,3);
+  render();
+}
+function laDismissTip(id){ L.tips = L.tips.filter(t=>t.id!==id); render(); }
+
+function laScheduleAnalysis(){
+  clearTimeout(L.debounce);
+  L.debounce = setTimeout(laRunAnalysis, 1400);
+}
+
+async function laRunAnalysis(){
+  if(L.analyzing || !L.listening) return;
+  const windowText = L.transcript.slice(-40).map(t=>t.text).join(" ").slice(-2200);
+  if(!windowText.trim()) return;
+  L.analyzing = true; laRenderStatus();
+  try{
+    const checklistText = L.checklist.map((c,i)=>`[${i}]${c.covered?"(covered)":""} ${c.q}`).join("\n");
+    const objText = C.objections.map(o=>`${o.id}: "${(o.phrases&&o.phrases[0])||o.name}"`).join("\n");
+    const prompt = `You are a live sales call assistant. You're given a rolling window of speech-to-text from a REAL live conversation between a Plum POS field rep and a restaurant-owner prospect. The transcript does NOT distinguish who is speaking (rep or client) — infer from content and phrasing.
+
+PRODUCT CONTEXT: ${L.productContext}
+
+RECENT TRANSCRIPT WINDOW:
+"${windowText}"
+
+CHECKLIST — mark an index as covered if the transcript shows it has been meaningfully addressed (by either party):
+${checklistText}
+
+KNOWN OBJECTION PATTERNS (id: example phrase) — match if the client's latest statement resembles one:
+${objText}
+
+TASKS:
+1. Does the transcript window END with something that sounds like the CLIENT asking a question or raising a concern the rep should respond to right now? Only flag if it's clearly client-directed and needs a reply.
+2. Draft a short (2-3 sentence, spoken, ready-to-read-aloud) suggested response the rep could give right now.
+3. Which checklist indices now look covered?
+4. Which objection id (if any) best matches the client's latest statement? null if none.
+5. Does the window look like ONE side has been talking continuously for a long stretch (a monologue/feature-dump pattern, roughly 100+ words with no sign of the other party responding or being invited to)? true/false.
+
+Respond with ONLY valid JSON, no markdown:
+{"clientQuestion":null|"exact or paraphrased question","suggestion":null|"...","coveredIndices":[...],"objectionId":null|"...","talkingTooMuch":true|false}`;
+    const raw = await callClaude([{role:"user", content:prompt}], "You are a precise, concise live sales-call assistant. Respond with valid JSON only.", 650);
+    const parsed = extractJSON(raw);
+    if(Array.isArray(parsed.coveredIndices)){
+      parsed.coveredIndices.forEach(i=>{ if(L.checklist[i]) L.checklist[i].covered = true; });
+    }
+    if(parsed.objectionId && !L.detectedObjectionIds.includes(parsed.objectionId)){
+      L.detectedObjectionIds.unshift(parsed.objectionId);
+    }
+    if(parsed.clientQuestion && parsed.suggestion){
+      const item = {question:parsed.clientQuestion, suggestion:parsed.suggestion, ts:Date.now(), manual:false};
+      L.suggestion = item;
+      L.history.unshift(item);
+    }
+    if(parsed.talkingTooMuch && Date.now()-L.lastTalkTip > 60000){
+      L.lastTalkTip = Date.now();
+      laAddTip("talk", "🗣️ Sounds like one side has been talking for a while — good moment to pause and ask a question.");
+    }
+  }catch(e){
+    if(e.message==="NO_KEY"||e.message==="BAD_KEY"){ L.error="API key missing or invalid — open Settings."; }
+  }
+  L.analyzing = false;
+  render();
+}
+
+async function laAskManual(){
+  const text = L.manualQ.trim();
+  if(!text) return;
+  L.analyzing = true; L.error=""; laRenderStatus();
+  try{
+    const prompt = `You are a live sales-call assistant helping a Plum POS field rep mid-conversation. The rep just typed in a question the client asked (or a concern raised) because they want an immediate, ready-to-say response.
+
+PRODUCT CONTEXT: ${L.productContext}
+RECENT CONVERSATION (for context, may be partial/messy): "${L.transcript.slice(-20).map(t=>t.text).join(" ").slice(-1200)}"
+
+CLIENT'S QUESTION / CONCERN: "${text}"
+
+Give a short (2-4 sentence), confident, spoken-style response the rep can read aloud right now. Respond with ONLY valid JSON: {"suggestion":"..."}`;
+    const raw = await callClaude([{role:"user", content:prompt}], "You are a precise, concise live sales-call assistant. Respond with valid JSON only.", 400);
+    const parsed = extractJSON(raw);
+    const item = {question:text, suggestion:parsed.suggestion||"(no suggestion returned)", ts:Date.now(), manual:true};
+    L.suggestion = item; L.history.unshift(item); L.manualQ="";
+  }catch(e){
+    L.error = (e.message==="NO_KEY"||e.message==="BAD_KEY") ? "API key missing or invalid — open Settings." : "Couldn't get a suggestion — try again.";
+  }
+  L.analyzing = false;
+  render();
+}
+
+function beginLiveSession(){
+  if(!getKey()){ S.showKeyModal = true; render(); return; }
+  L.checklist = laBuildChecklist(laCurrentScorecard());
+  L.transcript = []; L.interim=""; L.history=[]; L.suggestion=null; L.detectedObjectionIds=[]; L.tips=[];
+  L.elapsed = 0; L.error=""; L.notice=""; L.fiveMinWarned=false; L.oneMinWarned=false; L.lastTalkTip=0;
+  L.view = "live";
+  render();
+  laStartListening();
+}
+function endLiveSession(){ laStopListening(); L.view="summary"; render(); }
+function newLiveSession(){ L.view="setup"; L.error=""; L.notice=""; render(); }
+function laToggleChecklist(i){ L.checklist[i].covered = !L.checklist[i].covered; render(); }
+function laRenderStatus(){ const el = document.getElementById("analyzeStatus"); if(el) el.textContent = L.analyzing ? "Thinking…" : ""; }
+
+function saveKeyFromModal(){
+  const v = document.getElementById("keyInput").value.trim();
+  if(!v.startsWith("sk-ant-")){ S.keyError = "That doesn't look like an Anthropic key (should start with sk-ant-)."; render(); return; }
+  setKey(v); S.showKeyModal=false; S.keyError="";
+  render();
+}
+function clearStoredKey(){ localStorage.removeItem("plum_pp_key"); S.showKeyModal=true; render(); }
+
+function ringSVG(pct){
+  const r=52, c=2*Math.PI*r, color = pct>=70?"var(--green)":pct>=40?"var(--amber)":"var(--red)";
+  return `<svg width="130" height="130" viewBox="0 0 130 130">
+    <circle cx="65" cy="65" r="${r}" fill="none" stroke="var(--line)" stroke-width="10"/>
+    <circle cx="65" cy="65" r="${r}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pct/100)}" transform="rotate(-90 65 65)"/>
+    <text x="65" y="63" text-anchor="middle" style="font-family:'Fraunces',serif;font-size:30px;font-weight:600;fill:var(--ink)">${pct}</text>
+    <text x="65" y="82" text-anchor="middle" style="font-family:'IBM Plex Mono',monospace;font-size:10px;fill:var(--mut);letter-spacing:.08em">SCORE</text>
+  </svg>`;
+}
+
+function renderTopNav(){
+  const tabs = [["practice","🎯 Practice"],["live","📡 Live Assist"],["library","🛠 Customize"]];
+  return `<div class="topnav">
+    ${tabs.map(([id,label])=>`<button class="${S.mode===id||(S.mode==='edit'&&id==='library')?'active':''}" onclick="switchMode('${id}')">${label}</button>`).join("")}
+    <button style="margin-left:auto" onclick="S.showKeyModal=true;render()">⚙ Settings</button>
+  </div>`;
+}
+
+function renderPractice(){
+  let html = "";
+  if(P.view==="home"){
+    html += `<p style="font-size:14.5px;line-height:1.6;color:#4E3C49;max-width:620px;margin-bottom:10px">
+      Practice real conversations with AI restaurant owners before you have them in the field.
+      Each session injects a random set of objections and is scored against a rep scorecard.</p>
+      ${!getKey() ? `<div class="warn">No API key set yet — open <a href="#" onclick="S.showKeyModal=true;render();return false">Settings</a> to add your Anthropic API key.</div>`:""}
+      <div class="tabs">
+        ${ACADEMIES.map(([id,label])=>`<button class="tab ${P.academyFilter===id?'active':''}" onclick="P.academyFilter='${id}';render()">${label}</button>`).join("")}
+      </div>
+      <div class="grid">`;
+    const visibleScenarios = C.scenarios.filter(s=> P.academyFilter==="all" || (s.academy||"sales")===P.academyFilter );
+    if(!visibleScenarios.length){ html += `<div style="font-size:13.5px;color:var(--mut)">No scenarios in this academy yet — add one in Customize.</div>`; }
+    for(const s of visibleScenarios){
+      const p = C.personas[s.personaId];
+      if(!p) continue;
+      html += `
+      <div class="card ticket">
+        <div class="ticket-top"><span>TICKET · ${esc(s.callType.toUpperCase())}</span><span>${s.timeLimitMin} MIN</span></div>
+        <div style="padding:20px 20px 16px;flex:1">
+          <h3 class="disp" style="font-size:22px;font-weight:600;margin-bottom:6px">${esc(s.name)}</h3>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <div class="avatar">${p.emoji}</div>
+            <div><div style="font-size:14px;font-weight:600">${esc(p.name)}</div>
+            <div style="font-size:12px;color:var(--mut)">${esc(p.role)}</div></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+            <span class="tag tag-amber">${esc(p.difficulty)}</span>
+            <span class="tag tag-plum">${esc(p.style.personality)}</span>
+            <span class="tag tag-plum">${esc(p.style.talkability)}</span>
+          </div>
+          <div style="border-top:1px dashed var(--line);padding-top:12px;font-size:13px;line-height:1.55;color:#4E3C49">
+            <span class="mono" style="font-size:10px;color:var(--mut)">GOAL — </span>${esc(s.goal)}
+          </div>
+        </div>
+        <button class="btn-plum" style="margin:0 20px 20px" onclick="pickScenario('${s.id}')">Read briefing</button>
+      </div>`;
+    }
+    html += `</div>`;
+  }
+
+  if(P.view==="brief" && P.scenario){
+    const p = persona(), s = P.scenario, sc = scorecard();
+    html += `
+    <div class="card" style="padding:26px;max-width:660px">
+      <div class="mono" style="font-size:11px;color:var(--mut);letter-spacing:.1em;margin-bottom:8px">
+        BRIEFING · ${esc(s.callType.toUpperCase())} · ${s.timeLimitMin} MIN LIMIT</div>
+      <h2 class="disp" style="font-size:24px;font-weight:600;margin-bottom:14px">${esc(s.name)}</h2>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+        <div class="avatar" style="width:44px;height:44px;font-size:22px">${p.emoji}</div>
+        <div><div style="font-weight:600;font-size:15px">${p.name}</div>
+        <div style="font-size:13px;color:var(--mut)">${esc(p.role)}</div></div>
+      </div>
+      <p style="font-size:14px;line-height:1.65;color:#3E2E3A;background:var(--plum-soft);padding:16px;border-radius:8px">${esc(s.repBrief)}</p>
+      <div style="margin-top:16px">
+        <div class="mono" style="font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:8px">SUCCESS CRITERIA</div>
+        ${s.successCriteria.map((c,i)=>`<div style="font-size:13.5px;color:#4E3C49;padding:5px 0;${i<s.successCriteria.length-1?'border-bottom:1px dashed var(--line)':''}">${esc(c)}</div>`).join("")}
+      </div>
+      <p style="font-size:12.5px;color:var(--mut);margin-top:16px">
+        A random set of ${s.objectionCount} objections has been loaded into ${p.name} — you won't know which until they come up. Scored against: <strong style="color:var(--ink)">${esc(sc.name)}</strong>.</p>
+      ${SRClass ? `
+      <div style="margin-top:16px">
+        <div class="mono" style="font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:8px">MODE</div>
+        <div style="display:flex;gap:8px">
+          <button class="${P.voice.on?'btn-plum-sm':'btn-ghost'}" onclick="setVoiceMode(true)">🎙 Voice roleplay</button>
+          <button class="${!P.voice.on?'btn-plum-sm':'btn-ghost'}" onclick="setVoiceMode(false)">⌨ Text roleplay</button>
+        </div>
+        ${P.voice.on?`<div style="font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.5">Uses your browser's speech engine. Your browser will ask for microphone permission on your first turn.</div>`:""}
+      </div>` : `<p style="font-size:12px;color:var(--mut);margin-top:12px">Voice roleplay isn't supported in this browser — running in text mode.</p>`}
+      <button class="btn-green" style="margin-top:14px" onclick="startCall()">Start conversation</button>
+    </div>`;
+  }
+
+  if(P.view==="call" && P.scenario){
+    const p = persona();
+    const voiceActive = P.voice.on && SRClass && !P.voice.textFallback;
+    const initialStatus = P.buyerTyping ? esc(p.name)+" is thinking…"
+      : P.voice.speaking ? esc(p.name)+" is speaking — tap Talk to jump in"
+      : P.voice.listening ? "Listening…"
+      : "Tap Talk, speak, then pause — it sends automatically";
+    const footer = voiceActive ? `
+      <div class="inp-row" style="flex-direction:column;align-items:stretch;gap:10px">
+        <div id="voiceStatus" class="mono" style="font-size:12.5px;color:var(--mut);text-align:center;min-height:18px">${initialStatus}</div>
+        <div style="display:flex;gap:12px;justify-content:center;align-items:center">
+          <button id="talkBtn" class="${P.voice.listening?'btn-red':'btn-plum'}" style="padding:12px 30px;border-radius:24px;font-size:15px" onclick="ppTalkTap()">${P.voice.listening?'■ Stop':'🎙 Talk'}</button>
+          <button class="btn-ghost" onclick="setTextFallback(true)">⌨ Type instead</button>
+        </div>
+      </div>` : `
+      <div class="inp-row">
+        <input id="repInput" placeholder="Speak to ${esc(p.name)}…" onkeydown="if(event.key==='Enter')sendRep()" ${P.buyerTyping?"disabled":""}>
+        <button class="btn-plum" style="padding:0 22px" onclick="sendRep()" ${P.buyerTyping?"disabled style='background:#B99AB2;padding:0 22px'":""}>Send</button>
+        ${P.voice.on && SRClass ? `<button class="btn-ghost" onclick="setTextFallback(false)">🎙 Voice</button>` : ""}
+      </div>`;
+    html += `
+    <div class="card chat">
+      <div class="chat-hdr">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:20px">${p.emoji}</span>
+          <div><div style="color:#fff;font-weight:600;font-size:14px">${esc(p.name)}</div>
+          <div style="color:#C7A9C0;font-size:11.5px">${esc(p.role)}</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <span id="timer" class="mono" style="font-size:15px;color:#E9D8E5">${fmtTime(P.secondsLeft)}</span>
+          <button class="btn-red" onclick="endCall()">End call</button>
+        </div>
+      </div>
+      <div class="msgs" id="msgs">
+        ${P.messages.map(m=>`<div class="bubble ${m.role}">${esc(m.text)}</div>`).join("")}
+        ${P.buyerTyping?`<div class="mono" style="align-self:flex-start;font-size:12px;color:var(--mut);padding:6px 2px">${esc(p.name)} is responding…</div>`:""}
+        ${P.error?`<div class="err" style="align-self:center">${esc(P.error)}</div>`:""}
+      </div>
+      ${footer}
+    </div>`;
+  }
+
+  if(P.view==="scoring"){
+    html += `<div style="text-align:center;padding:70px 0">
+      <div class="disp" style="font-size:22px;font-weight:600;margin-bottom:10px">Scoring your conversation</div>
+      <div class="mono blink" style="font-size:13px;color:var(--mut)">Evaluating against ${esc(scorecard().name)}…</div>
+    </div>`;
+  }
+
+  if(P.view==="results" && P.result){
+    const p = persona(), r = P.result;
+    html += `<div style="max-width:760px">`;
+    if(r.tooShort){
+      html += `<div class="warn">The conversation wasn't long enough to score — make sure there are at least 2 of your turns. Head back and give it another run.</div>`;
+    } else if(r.failed){
+      html += `<div class="err" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span>${esc(P.error||"Scoring failed.")}</span>
+        <button class="btn-red" onclick="retryScoring()">Retry scoring</button></div>`;
+    } else {
+      html += `
+      ${r.criticalFailure?`<div class="err" style="margin-bottom:18px;font-size:14px"><strong>🚫 CRITICAL FAILURE</strong> — this overrides the score below. ${esc(r.criticalFailureNote)}</div>`:""}
+      <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:22px">
+        <div class="card" style="padding:20px;display:flex;align-items:center;justify-content:center;${r.criticalFailure?'border-color:var(--red);opacity:0.6':''}">${ringSVG(r.total)}</div>
+        <div class="card" style="padding:20px;flex:1;min-width:240px">
+          <div class="mono" style="font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:8px">TALK RATIO</div>
+          <div class="disp" style="font-size:24px;font-weight:600">${r.talk}% <span style="font-size:14px;color:var(--mut);font-family:'Inter',sans-serif;font-weight:400">you · ${100-r.talk}% ${esc(p.name)}</span></div>
+          <div style="height:8px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden">
+            <div style="width:${r.talk}%;height:100%;background:${r.talk>60?'var(--amber)':'var(--green)'}"></div></div>
+          <div style="font-size:12px;color:var(--mut);margin-top:8px">Aim for roughly 47% you / 53% prospect.</div>
+          <div style="font-size:13.5px;color:#4E3C49;margin-top:12px;line-height:1.55">${esc(r.summary)}</div>
+        </div>
+      </div>
+      <div class="card" style="padding:22px;margin-bottom:22px">
+        <div class="mono" style="font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:14px">SCORECARD · ${esc(scorecard().name.toUpperCase())}</div>
+        ${r.catScores.map((c,i)=>`
+          <div style="margin-bottom:${i<r.catScores.length-1?18:0}px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+              <span style="font-weight:600;font-size:14.5px">${esc(c.name)}</span>
+              <span class="mono" style="font-size:13px;color:${c.pct===null?'var(--mut)':c.pct>=70?'var(--green)':c.pct>=40?'#9A6510':'var(--red)'}">${c.pct===null?'N/A':c.pct+'%'}</span>
+            </div>
+            ${c.questions.map(q=>`
+              <div class="qrow">
+                <span style="flex-shrink:0;margin-top:1px">${q.result==="yes"?"✅":q.result==="no"?"❌":"➖"}</span>
+                <div><div>${esc(q.q)}</div><div style="color:var(--mut);font-size:12.5px">${esc(q.note)}</div></div>
+              </div>`).join("")}
+          </div>`).join("")}
+      </div>
+      <div style="background:var(--plum-soft);border:1px solid #DCC3D6;border-radius:12px;padding:22px;margin-bottom:22px">
+        <div class="mono" style="font-size:10px;color:var(--plum-deep);letter-spacing:.1em;margin-bottom:12px">COACHING NOTES</div>
+        ${r.coaching.map((t,i)=>`<div style="font-size:14px;line-height:1.6;color:#3E2338;padding:8px 0;${i>0?'border-top:1px dashed #D6BBCF':''}">${esc(t)}</div>`).join("")}
+      </div>
+      ${P.injected.length?`
+      <div class="card" style="padding:22px;margin-bottom:22px">
+        <div class="mono" style="font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:12px">OBJECTIONS THAT WERE IN PLAY · BATTLECARDS</div>
+        ${P.injected.map((o,i)=>`
+          <div style="margin-bottom:${i<P.injected.length-1?16:0}px">
+            <div style="font-weight:600;font-size:14px">${esc(o.name)}</div>
+            <div style="font-size:12.5px;color:var(--mut);font-style:italic;margin:3px 0 5px">"${esc(o.phrases[0])}"</div>
+            <div style="font-size:13.5px;line-height:1.55;color:#4E3C49">${esc(o.battlecard)}</div>
+          </div>`).join("")}
+      </div>`:""}`;
+    }
+    if(P.messages.length){
+      html += `
+      <details class="card" style="padding:16px 22px;margin-bottom:22px">
+        <summary class="mono" style="font-size:11px;color:var(--mut);letter-spacing:.1em">TRANSCRIPT</summary>
+        <div style="margin-top:12px">
+          ${P.messages.map((m,i)=>`<div style="font-size:13.5px;line-height:1.6;padding:5px 0;${i>0?'border-top:1px dashed var(--line)':''}">
+            <strong style="color:${m.role==='rep'?'var(--plum)':'var(--ink)'}">${m.role==='rep'?'You':esc(p.name)}:</strong> ${esc(m.text)}</div>`).join("")}
+        </div>
+      </details>`;
+    }
+    html += `<div style="display:flex;gap:12px">
+      <button class="btn-plum" onclick="pickScenario('${P.scenario.id}')">Practice again</button>
+      <button class="btn-ghost" style="padding:12px 26px;font-size:14px" onclick="goHome()">Choose another scenario</button>
+    </div></div>`;
+  }
+  return html;
+}
+
+function renderLive(){
+  let html = "";
+  if(L.view==="setup"){
+    html += `
+    <div class="card" style="padding:26px;max-width:640px">
+      <p style="font-size:14px;line-height:1.6;color:#4E3C49;margin-bottom:18px">
+        Run this during a REAL call (in person or on speakerphone) — not a roleplay. It listens continuously, tracks a checklist of questions to ask, warns you on pacing and time, and drafts responses when the client seems to ask something. It does not tell rep and client voices apart — glance-check suggestions, and use the manual box any time you want a sure answer.
+      </p>
+      ${!SRClass?`<div class="err" style="margin-bottom:16px">Speech recognition isn't supported in this browser. Use Chrome or Edge on desktop or Android.</div>`:""}
+      ${!getKey()?`<div class="warn" style="margin-bottom:16px">No API key set — open <a href="#" onclick="S.showKeyModal=true;render();return false">Settings</a> first.</div>`:""}
+      <div style="margin-bottom:16px">
+        <div class="mono" style="font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:6px;text-transform:uppercase">Call type / checklist</div>
+        <select class="pp-input" onchange="L.scorecardId=this.value;L.checklist=laBuildChecklist(laCurrentScorecard());render()">
+          ${Object.keys(C.scorecards).map(id=>`<option value="${id}" ${L.scorecardId===id?"selected":""}>${esc(C.scorecards[id].name)}</option>`).join("")}
+        </select>
+        <div style="font-size:11.5px;color:var(--mut);margin-top:4px">Same shared library as Practice — edits in Customize show up here too.</div>
+      </div>
+      <div class="field-row" style="margin-bottom:20px">
+        <div>
+          <div class="mono" style="font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:6px;text-transform:uppercase">Expected call length (min)</div>
+          <input class="pp-input" type="number" min="1" max="90" value="${L.expectedLenMin}" oninput="L.expectedLenMin=parseInt(this.value)||15">
+          <div style="font-size:11.5px;color:var(--mut);margin-top:4px">Used for the 5-minute and 1-minute time-remaining nudges.</div>
+        </div>
+      </div>
+      <div style="margin-bottom:20px">
+        <div class="mono" style="font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:6px;text-transform:uppercase">Product context (edit if needed)</div>
+        <textarea class="pp-input" style="min-height:90px" oninput="L.productContext=this.value">${esc(L.productContext)}</textarea>
+      </div>
+      <button class="btn-green" onclick="beginLiveSession()">Start listening</button>
+    </div>`;
+  }
+
+  if(L.view==="live"){
+    const covered = L.checklist.filter(c=>c.covered).length;
+    html += `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="dot ${L.listening?'live':'off'}"></span>
+        <span class="mono" style="font-size:13px">${L.listening?"Listening":"Paused"}</span>
+        <span class="mono" id="elapsed" style="font-size:13px;color:var(--mut)">${fmtTime(L.elapsed)}</span>
+        <span class="mono" id="analyzeStatus" style="font-size:12px;color:var(--mut)">${L.analyzing?"Thinking…":""}</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <span class="mono" style="font-size:12.5px;color:var(--mut);align-self:center">${covered}/${L.checklist.length} covered</span>
+        <button class="btn-red" onclick="endLiveSession()">End session</button>
+      </div>
+    </div>
+    ${L.tips.map(t=>`<div class="tip-banner"><span>${esc(t.text)}</span><button class="btn-ghost" style="color:#F5E9F2;border-color:rgba(255,255,255,.3);flex-shrink:0" onclick="laDismissTip('${t.id}')">✕</button></div>`).join("")}
+    ${L.error?`<div class="err" style="margin-bottom:14px">${esc(L.error)}</div>`:""}
+
+    <div class="card" style="padding:20px;margin-bottom:18px;${L.suggestion?'border-color:#DCC3D6;background:linear-gradient(135deg,#FBF6FA,#FFFDF9)':''}">
+      <div class="mono" style="font-size:10px;color:var(--plum-deep);letter-spacing:.1em;margin-bottom:10px">CLIENT QUESTION → SUGGESTED RESPONSE</div>
+      ${L.suggestion ? `
+        <div style="font-size:13.5px;color:var(--mut);margin-bottom:6px">${L.suggestion.manual?"You asked":"Detected"}: "${esc(L.suggestion.question)}"</div>
+        <div style="font-size:16px;line-height:1.6;font-family:'Fraunces',serif;font-weight:500">${esc(L.suggestion.suggestion)}</div>
+      ` : `<div style="font-size:13.5px;color:var(--mut)">Nothing detected yet — fills in automatically when the client seems to ask something, or type below anytime.</div>`}
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <input class="pp-input" style="flex:1" placeholder="Or type/paste what the client just asked…" value="${esc(L.manualQ)}"
+          oninput="L.manualQ=this.value" onkeydown="if(event.key==='Enter')laAskManual()">
+        <button class="btn-plum" style="padding:0 20px" onclick="laAskManual()" ${L.analyzing?"disabled":""}>Get answer</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card" style="padding:20px">
+        <div class="mono" style="font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:10px">QUESTIONS TO COVER</div>
+        ${(()=>{ let out=""; let lastCat=null;
+          L.checklist.forEach((c,i)=>{
+            if(c.cat!==lastCat){ out+=`<div class="chk-cat">${esc(c.cat)}</div>`; lastCat=c.cat; }
+            out+=`<div class="chk-item" onclick="laToggleChecklist(${i})">
+              <span style="flex-shrink:0">${c.covered?"✅":"⬜"}</span><span style="${c.covered?'color:var(--mut);text-decoration:line-through':''}">${esc(c.q)}</span>
+            </div>`;
+          }); return out; })()}
+      </div>
+      <div class="card" style="padding:20px">
+        <div class="mono" style="font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:10px">OBJECTION QUICK REFERENCE</div>
+        ${(()=>{
+          const detected = C.objections.filter(o=>L.detectedObjectionIds.includes(o.id));
+          const rest = C.objections.filter(o=>!L.detectedObjectionIds.includes(o.id));
+          let out = detected.map(o=>`<div class="obj-pin"><strong style="font-size:13px">🔎 ${esc(o.name)}</strong><div style="font-size:12.5px;line-height:1.5;margin-top:4px">${esc(o.battlecard)}</div></div>`).join("");
+          out += rest.map(o=>`<details class="obj-item"><summary style="font-size:13px;font-weight:600">${esc(o.name)}</summary><div style="font-size:12.5px;line-height:1.5;margin-top:6px;color:#4E3C49">${esc(o.battlecard)}</div></details>`).join("");
+          return out || `<div style="font-size:12.5px;color:var(--mut)">No objections in this library.</div>`;
+        })()}
+      </div>
+    </div>
+
+    <details class="card" style="padding:16px 20px;margin-top:18px">
+      <summary class="mono" style="font-size:11px;color:var(--mut);letter-spacing:.1em">LIVE TRANSCRIPT (raw, unattributed)</summary>
+      <div id="liveTranscript" style="margin-top:10px;font-size:13px;line-height:1.7;max-height:220px;overflow-y:auto;color:#4E3C49"></div>
+    </details>`;
+  }
+
+  if(L.view==="summary"){
+    const covered = L.checklist.filter(c=>c.covered).length;
+    html += `
+    <div style="max-width:760px">
+      <div class="card" style="padding:22px;margin-bottom:18px">
+        <div class="mono" style="font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:10px">SESSION SUMMARY</div>
+        <div style="font-size:15px;margin-bottom:6px">Duration: ${fmtTime(L.elapsed)} · Checklist covered: ${covered}/${L.checklist.length}</div>
+        <div style="font-size:13px;color:var(--mut)">Objections detected: ${L.detectedObjectionIds.length ? L.detectedObjectionIds.map(id=>{const o=C.objections.find(x=>x.id===id);return o?o.name:id;}).join(", ") : "none"}</div>
+      </div>
+      <div class="card" style="padding:20px;margin-bottom:18px">
+        <div class="mono" style="font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:10px">QUESTIONS COVERED</div>
+        ${L.checklist.map(c=>`<div class="chk-item" style="cursor:default">${c.covered?"✅":"❌"} ${esc(c.q)}</div>`).join("")}
+      </div>
+      ${L.history.length?`
+      <div class="card" style="padding:20px;margin-bottom:18px">
+        <div class="mono" style="font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:10px">QUESTIONS SURFACED DURING THE CALL</div>
+        ${L.history.map(h=>`<div style="padding:10px 0;border-top:1px dashed var(--line)">
+          <div style="font-size:12.5px;color:var(--mut)">${h.manual?"You asked":"Detected"}: "${esc(h.question)}"</div>
+          <div style="font-size:13.5px;margin-top:4px">${esc(h.suggestion)}</div></div>`).join("")}
+      </div>`:""}
+      <details class="card" style="padding:16px 20px;margin-bottom:18px">
+        <summary class="mono" style="font-size:11px;color:var(--mut);letter-spacing:.1em">FULL TRANSCRIPT</summary>
+        <div style="margin-top:10px;font-size:13px;line-height:1.7;color:#4E3C49">${L.transcript.map(t=>esc(t.text)).join(" ")}</div>
+      </details>
+      <button class="btn-plum" onclick="newLiveSession()">Start a new session</button>
+    </div>`;
+  }
+  return html;
+}
+
+function renderLibrary(){
+  const tabs = [["scenarios","Scenarios"],["personas","Personas"],["objections","Objections"],["scorecards","Scorecards"]];
+  let html = `
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+    <div class="tabs" style="margin-bottom:0">
+      ${tabs.map(([id,label])=>`<button class="tab ${S.libTab===id?'active':''}" onclick="openLibrary('${id}')">${label}</button>`).join("")}
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn-ghost" onclick="exportContent()">Export</button>
+      <button class="btn-ghost" onclick="importContent()">Import</button>
+      <button class="btn-ghost" style="color:var(--red)" onclick="resetContent()">Reset defaults</button>
+    </div>
+  </div>
+  ${S.notice?`<div class="ok" style="margin-bottom:14px">${esc(S.notice)}</div>`:""}
+  <p style="font-size:12.5px;color:var(--mut);margin-bottom:18px;margin-top:0">This library is shared by both Practice and Live Assist.</p>`;
+
+  if(S.libTab==="scenarios"){
+    html += `<button class="btn-plum-sm" style="margin-bottom:14px" onclick="openEditor('scenario')">+ New scenario</button>`;
+    for(const s of C.scenarios){
+      const p = C.personas[s.personaId], sc = C.scorecards[s.scorecardId];
+      html += `<div class="card lib-card">
+        <div>
+          <div style="font-weight:600;font-size:15px">${esc(s.name)}</div>
+          <div class="lib-meta"><span class="tag tag-plum">${esc(s.academy||"sales")}</span> ${esc(s.callType)} · ${p?p.name:"⚠ missing persona"} · ${sc?sc.name:"⚠ missing scorecard"} · ${s.timeLimitMin} min · ${s.objectionCount} objection(s) from [${s.objectionTags.map(esc).join(", ")}]</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-shrink:0">
+          <button class="btn-ghost" onclick="openEditor('scenario','${s.id}')">Edit</button>
+          <button class="btn-ghost" style="color:var(--red)" onclick="deleteScenario('${s.id}')">Delete</button>
+        </div>
+      </div>`;
+    }
+  }
+  if(S.libTab==="personas"){
+    html += `<button class="btn-plum-sm" style="margin-bottom:14px" onclick="openEditor('persona')">+ New persona</button>`;
+    for(const id of Object.keys(C.personas)){
+      const p = C.personas[id];
+      html += `<div class="card lib-card">
+        <div style="display:flex;gap:12px">
+          <div class="avatar">${p.emoji}</div>
+          <div>
+            <div style="font-weight:600;font-size:15px">${esc(p.name)} <span class="tag tag-amber" style="margin-left:6px">${esc(p.difficulty)}</span></div>
+            <div class="lib-meta">${esc(p.role)}<br>${esc(p.style.personality)} · ${esc(p.style.talkability)} · ${esc(p.style.language)} · ${p.triggers.length} trigger(s)</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-shrink:0">
+          <button class="btn-ghost" onclick="openEditor('persona','${id}')">Edit</button>
+          <button class="btn-ghost" style="color:var(--red)" onclick="deletePersona('${id}')">Delete</button>
+        </div>
+      </div>`;
+    }
+  }
+  if(S.libTab==="objections"){
+    html += `<button class="btn-plum-sm" style="margin-bottom:14px" onclick="openEditor('objection')">+ New objection</button>`;
+    for(const o of C.objections){
+      html += `<div class="card lib-card">
+        <div>
+          <div style="font-weight:600;font-size:15px">${esc(o.name)}</div>
+          <div class="lib-meta" style="font-style:italic">"${esc(o.phrases[0]||"")}"</div>
+          <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${o.tags.map(t=>`<span class="tag tag-green">${esc(t)}</span>`).join("")}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-shrink:0">
+          <button class="btn-ghost" onclick="openEditor('objection','${o.id}')">Edit</button>
+          <button class="btn-ghost" style="color:var(--red)" onclick="deleteObjection('${o.id}')">Delete</button>
+        </div>
+      </div>`;
+    }
+  }
+  if(S.libTab==="scorecards"){
+    html += `<button class="btn-plum-sm" style="margin-bottom:14px" onclick="openEditor('scorecard')">+ New scorecard</button>`;
+    for(const id of Object.keys(C.scorecards)){
+      const sc = C.scorecards[id];
+      const qCount = sc.categories.reduce((a,c)=>a+c.questions.length,0);
+      html += `<div class="card lib-card">
+        <div>
+          <div style="font-weight:600;font-size:15px">${esc(sc.name)}</div>
+          <div class="lib-meta">${sc.categories.length} categories · ${qCount} questions · ${sc.categories.map(c=>esc(c.name)).join(" · ")}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-shrink:0">
+          <button class="btn-ghost" onclick="openEditor('scorecard','${id}')">Edit</button>
+          <button class="btn-ghost" style="color:var(--red)" onclick="deleteScorecard('${id}')">Delete</button>
+        </div>
+      </div>`;
+    }
+  }
+  return html;
+}
+
+function renderEditor(){
+  const t = S.edit.type, d = S.draft, isNew = !S.edit.id;
+  let inner = "";
+
+  if(t==="persona"){
+    inner = `
+    <div class="ai-box">
+      <div class="mono" style="font-size:10px;color:var(--plum-deep);letter-spacing:.1em;margin-bottom:8px">✨ GENERATE WITH AI</div>
+      <div class="field" style="margin-bottom:10px">
+        <textarea id="p_desc" placeholder="Describe the buyer in plain language…" style="min-height:56px"></textarea>
+      </div>
+      <button class="btn-ai" onclick="aiGenPersona()" ${S.aiBusy?"disabled":""}>${S.aiBusy?"Generating…":"Auto-generate profile"}</button>
+      ${S.aiError?`<div class="err" style="margin-top:10px">${esc(S.aiError)}</div>`:""}
+    </div>
+    <div class="field-row3">
+      <div class="field"><label>Name</label><input class="pp-input" id="p_name" value="${esc(d.name)}"></div>
+      <div class="field"><label>Emoji</label><input class="pp-input" id="p_emoji" value="${esc(d.emoji)}"></div>
+      <div class="field"><label>Difficulty</label><select class="pp-input" id="p_diff">
+        ${["Easy","Medium","Hard"].map(x=>`<option ${d.difficulty===x?"selected":""}>${x}</option>`).join("")}</select></div>
+    </div>
+    <div class="field"><label>Role / title</label><input class="pp-input" id="p_role" value="${esc(d.role)}"></div>
+    <div class="field-row3">
+      <div class="field"><label>Personality</label><input class="pp-input" id="p_pers" value="${esc(d.style.personality)}"></div>
+      <div class="field"><label>Talkability</label><input class="pp-input" id="p_talk" value="${esc(d.style.talkability)}"></div>
+      <div class="field"><label>Language</label><input class="pp-input" id="p_lang" value="${esc(d.style.language)}"></div>
+    </div>
+    <div class="sec-title">WHAT THE REP SEES</div>
+    <div class="field"><label>Persona brief</label><textarea class="pp-input" id="p_brief">${esc(d.brief)}</textarea></div>
+    <div class="sec-title">HIDDEN FROM THE REP</div>
+    <div class="field"><label>Hidden challenges</label><textarea class="pp-input" id="p_chal">${esc(d.hiddenChallenges)}</textarea></div>
+    <div class="field"><label>Hidden background</label><textarea class="pp-input" id="p_back">${esc(d.hiddenBackground)}</textarea></div>
+    <div class="field"><label>Behavioral triggers (one per line)</label><textarea class="pp-input" id="p_trig">${esc(d.triggers.join("\n"))}</textarea></div>
+    <div class="field"><label>Opening line</label><input class="pp-input" id="p_open" value="${esc(d.openingLine)}"></div>
+    <div style="display:flex;gap:12px;margin-top:8px">
+      <button class="btn-plum" onclick="savePersona()">Save persona</button>
+      <button class="btn-ghost" style="padding:12px 22px" onclick="openLibrary('personas')">Cancel</button>
+    </div>`;
+  }
+  if(t==="objection"){
+    inner = `
+    <div class="field"><label>Objection name</label><input class="pp-input" id="o_name" value="${esc(d.name)}"></div>
+    <div class="field"><label>Tags (comma separated)</label><input class="pp-input" id="o_tags" value="${esc(d.tags.join(", "))}"></div>
+    <div class="field"><label>What the owner says (one phrase per line)</label><textarea class="pp-input" id="o_phr">${esc(d.phrases.join("\n"))}</textarea></div>
+    <div class="field"><label>Battlecard</label><textarea class="pp-input" id="o_bat" style="min-height:100px">${esc(d.battlecard)}</textarea></div>
+    <div style="display:flex;gap:12px;margin-top:8px">
+      <button class="btn-plum" onclick="saveObjection()">Save objection</button>
+      <button class="btn-ghost" style="padding:12px 22px" onclick="openLibrary('objections')">Cancel</button>
+    </div>`;
+  }
+  if(t==="scorecard"){
+    inner = `
+    <div class="field"><label>Scorecard name</label><input class="pp-input" id="sc_name" value="${esc(d.name)}"></div>
+    <div class="sec-title">CATEGORIES & QUESTIONS</div>
+    ${d.categories.map((c,i)=>`
+      <div class="cat-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+          <input class="pp-input" id="sc_cat_${i}" value="${esc(c.name)}" placeholder="Category name" style="flex:1">
+          <button class="btn-ghost" style="color:var(--red);flex-shrink:0" onclick="removeCategory(${i})">Remove</button>
+        </div>
+        <textarea class="pp-input" id="sc_q_${i}" placeholder="One question per line" style="min-height:80px;font-size:13px">${esc(c.questionsText)}</textarea>
+      </div>`).join("")}
+    <button class="btn-ghost" onclick="addCategory()">+ Add category</button>
+    <div style="display:flex;gap:12px;margin-top:20px">
+      <button class="btn-plum" onclick="saveScorecard()">Save scorecard</button>
+      <button class="btn-ghost" style="padding:12px 22px" onclick="openLibrary('scorecards')">Cancel</button>
+    </div>`;
+  }
+  if(t==="scenario"){
+    const tags = allObjectionTags();
+    const academyOpts = [["sales","Sales Rep Academy"],["back-office","Back-Office Support"],["incident","Incident Support"],["leadership","Leadership Escalation"]];
+    inner = `
+    <div class="field"><label>Scenario name</label><input class="pp-input" id="s_name" value="${esc(d.name)}"></div>
+    <div class="field-row">
+      <div class="field"><label>Academy</label><select class="pp-input" id="s_academy">
+        ${academyOpts.map(([id,label])=>`<option value="${id}" ${d.academy===id?"selected":""}>${label}</option>`).join("")}</select></div>
+      <div class="field"><label>Call type</label><input class="pp-input" id="s_type" value="${esc(d.callType)}"></div>
+    </div>
+    <div class="field"><label>Goal</label><input class="pp-input" id="s_goal" value="${esc(d.goal)}"></div>
+    <div class="field-row">
+      <div class="field"><label>Buyer persona</label><select class="pp-input" id="s_persona">
+        ${Object.keys(C.personas).map(id=>`<option value="${id}" ${d.personaId===id?"selected":""}>${esc(C.personas[id].name)} — ${esc(C.personas[id].role)}</option>`).join("")}</select></div>
+      <div class="field"><label>Scorecard</label><select class="pp-input" id="s_scorecard">
+        ${Object.keys(C.scorecards).map(id=>`<option value="${id}" ${d.scorecardId===id?"selected":""}>${esc(C.scorecards[id].name)}</option>`).join("")}</select></div>
+    </div>
+    <div class="field"><label>Objection tags</label><div class="checks">
+      ${tags.length? tags.map(tg=>`<label><input type="checkbox" name="objtag" value="${esc(tg)}" ${d.objectionTags.includes(tg)?"checked":""}> ${esc(tg)}</label>`).join("") : '<span style="font-size:12px;color:var(--mut)">No objections yet.</span>'}
+    </div></div>
+    <div class="field-row">
+      <div class="field"><label>Objections per session</label><input class="pp-input" type="number" id="s_count" min="0" max="5" value="${d.objectionCount}"></div>
+      <div class="field"><label>Time limit (minutes)</label><input class="pp-input" type="number" id="s_time" min="1" max="60" value="${d.timeLimitMin}"></div>
+    </div>
+    <div class="field"><label>Rep briefing</label><textarea class="pp-input" id="s_brief" style="min-height:100px">${esc(d.repBrief)}</textarea></div>
+    <div class="field"><label>Success criteria (one per line)</label><textarea class="pp-input" id="s_succ">${esc(d.successCriteria.join("\n"))}</textarea></div>
+    <div class="sec-title">ESCALATION & CRITICAL FAILURES (optional — mainly for incident/leadership scenarios)</div>
+    <div class="field"><label>Escalation triggers (one per line)</label><textarea class="pp-input" id="s_esc">${esc((d.escalationTriggers||[]).join("\n"))}</textarea>
+      <div class="hint" style="font-size:11.5px;color:var(--mut);margin-top:4px">Tells the AI caller when to get more agitated or demand escalation, e.g. "If the rep doesn't offer a workaround in 2 exchanges, escalate."</div></div>
+    <div class="field"><label>Prohibited promises (one per line)</label><textarea class="pp-input" id="s_prohib">${esc((d.prohibitedPromises||[]).join("\n"))}</textarea>
+      <div class="hint" style="font-size:11.5px;color:var(--mut);margin-top:4px">If the rep does any of these, the AI coach flags a critical failure that overrides the numeric score, e.g. "Never promise an unconfirmed restoration time."</div></div>
+    <div style="display:flex;gap:12px;margin-top:8px">
+      <button class="btn-plum" onclick="saveScenario()">Save scenario</button>
+      <button class="btn-ghost" style="padding:12px 22px" onclick="openLibrary('scenarios')">Cancel</button>
+    </div>`;
+  }
+
+  const titles = {persona:"persona", objection:"objection", scorecard:"scorecard", scenario:"scenario"};
+  return `<div class="card" style="padding:26px;max-width:720px">
+    <h2 class="disp" style="font-size:22px;font-weight:600;margin-bottom:20px">${isNew?"New":"Edit"} ${titles[t]}</h2>
+    ${inner}
+  </div>`;
+}
+
+function render(){
+  let html = `
+  <div style="margin-bottom:6px">
+    <div class="mono" style="font-size:11px;color:var(--plum);letter-spacing:.14em;margin-bottom:4px">PLUM · FIELD SALES</div>
+    <h1>Sales Suite</h1>
+  </div>
+  <div style="margin-top:14px">${renderTopNav()}</div>`;
+
+  if(S.mode==="practice") html += renderPractice();
+  if(S.mode==="live") html += renderLive();
+  if(S.mode==="library") html += renderLibrary();
+  if(S.mode==="edit" && S.edit) html += renderEditor();
+
+  if(S.showKeyModal){
+    html += `
+    <div class="modal-bg" onclick="if(event.target===this && getKey()){S.showKeyModal=false;render()}">
+      <div class="modal">
+        <h3 class="disp" style="font-size:22px;font-weight:600;margin-bottom:8px">API key</h3>
+        <p style="font-size:13.5px;line-height:1.6;color:#4E3C49">
+          This app runs on your own Anthropic API key, shared by Practice and Live Assist. Create one at
+          <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> → API Keys.
+          Stored only in this browser — never in this file.</p>
+        <input id="keyInput" type="password" placeholder="sk-ant-…">
+        ${S.keyError?`<div class="err" style="margin-bottom:10px">${esc(S.keyError)}</div>`:""}
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn-plum" onclick="saveKeyFromModal()">Save key</button>
+          ${getKey()?`<button class="btn-ghost" onclick="S.showKeyModal=false;S.keyError='';render()">Close</button>
+          <button class="btn-ghost" style="color:var(--red)" onclick="clearStoredKey()">Remove stored key</button>`:""}
+        </div>
+        ${getKey()?`<p class="mono" style="font-size:11px;color:var(--mut);margin-top:12px">A key is currently saved in this browser.</p>`:""}
+        <div style="margin-top:16px;border-top:1px dashed var(--line);padding-top:14px">
+          <div class="mono" style="font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:8px">VOICE (Practice)</div>
+          ${window.speechSynthesis && voicesCache.length ? `
+          <select onchange="localStorage.setItem('plum_pp_voice',this.value)" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);font-size:13px;font-family:'Inter',sans-serif;background:#fff;margin-bottom:10px">
+            ${voicesCache.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("en")).map(v=>`<option value="${esc(v.name)}" ${currentVoice()&&currentVoice().name===v.name?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}
+          </select>` : ""}
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px">
+            <input type="checkbox" ${P.voice.autoListen?"checked":""} onchange="P.voice.autoListen=this.checked"> Hands-free: auto-listen after the buyer finishes speaking
+          </label>
+          ${!SRClass?`<div style="font-size:11.5px;color:var(--mut);margin-top:8px">Speech recognition isn't supported in this browser.</div>`:""}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  app.innerHTML = html;
+  const msgs = document.getElementById("msgs");
+  if(msgs) msgs.scrollTop = msgs.scrollHeight;
+  laUpdateTranscriptUI();
+}
+
+render();
+</script>
+</body>
+</html>
